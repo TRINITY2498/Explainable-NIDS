@@ -1,0 +1,15 @@
+# Canonical workspace paths resolved relative to repository root (E:\Explainable NIDS)
+workspace_root: "."
+
+dataset:
+  canonical_release: "CICIDS2017_MachineLearningCVE"
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  allow_mixed_releases: false
+
+artifacts:
+  dir: "artifacts"
+
+reports:
+  tables_dir: "reports/tables"
+  figures_dir: "reports/figures"

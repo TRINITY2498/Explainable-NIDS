@@ -1,0 +1,29 @@
+# CICIDS2017 Label Mapping Configuration
+# Policy:
+# - Preserve all 15 original classes without silent drops or unmapped relabeling.
+# - Support both 15-class and 9-family evaluations.
+# - Observed raw strings in data/raw/ MUST be audited in M1B before adding raw_aliases.
+
+schema_version: 1
+unmapped_policy: "raise_and_report"
+
+canonical_15_to_9_family:
+  BENIGN: "Benign"
+  DoS Hulk: "DoS"
+  DoS GoldenEye: "DoS"
+  DoS slowloris: "DoS"
+  DoS Slowhttptest: "DoS"
+  DDoS: "DDoS"
+  PortScan: "PortScan"
+  FTP-Patator: "Brute Force"
+  SSH-Patator: "Brute Force"
+  Bot: "Bot"
+  Web Attack - Brute Force: "Web Attack"
+  Web Attack - XSS: "Web Attack"
+  Web Attack - Sql Injection: "Web Attack"
+  Infiltration: "Infiltration"
+  Heartbleed: "Heartbleed"
+
+# Populated ONLY after inspecting actual raw labels in the selected canonical CSV release (M1B).
+# Never guess or silently rewrite unknown raw labels.
+observed_raw_aliases: {}

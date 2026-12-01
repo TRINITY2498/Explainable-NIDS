@@ -1,0 +1,49 @@
+# Python environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+*.log
+
+# Datasets (keep READMEs and checksums only)
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/README.md
+data/interim/
+*.csv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pcap
+*.pcapng
+
+# Preserve reproducible CSV summaries under reports/
+!reports/**/*.csv
+
+# Model artifacts & heavy binary dumps (keep small schemas if explicitly placed outside artifacts/ or adjust per milestone)
+artifacts/*
+!artifacts/README.md
+*.pkl
+*.joblib
+*.pt
+*.pth
+*.onnx
+*.xgb
+*.ubj
+
+# Explicitly DO NOT ignore all JSON files:
+# configs, feature_schema.json, and small reproducible reports/*.json remain trackable.
