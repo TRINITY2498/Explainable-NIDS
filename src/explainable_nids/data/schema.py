@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 import csv
+import hashlib
 from collections import defaultdict
 from dataclasses import dataclass
 from pathlib import Path
+
+import numpy as np
+import pandas as pd
 
 from explainable_nids.config import LabelMappingConfig
 
@@ -186,3 +190,69 @@ def map_label_series(
         "family_9": dict(family_9_counts),
         "unmapped_raw": dict(unmapped_counts),
     }
+
+
+def sha256_file(path: Path, block_size: int = 1024 * 1024) -> str:
+    """Compute SHA-256 hex digest of a file in streaming blocks."""
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        while chunk := handle.read(block_size):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def canonicalize_zero_float64(arr: np.ndarray) -> np.ndarray:
+    """Normalize -0.0 to +0.0 while keeping NaN, +inf, and -inf distinct."""
+    return np.where(arr == 0.0, 0.0, arr)
+
+
+def coerce_numeric_preserving_inf(
+    series: pd.Series,
+) -> tuple[np.ndarray, int, int, int, int]:
+    """Canonicalize a decoded textual feature column to float64, keeping +inf/-inf/NaN distinct.
+
+    Returns:
+        (float64_arr, nan_before, pos_inf, neg_inf, unparseable_count)
+    """
+    if pd.api.types.is_numeric_dtype(series.dtype):
+        vals = canonicalize_zero_float64(series.to_numpy(dtype=np.float64, copy=True))
+        nan_before = int(np.isnan(vals).sum())
+        pos_inf = int(np.isposinf(vals).sum())
+        neg_inf = int(np.isneginf(vals).sum())
+        return vals, nan_before, pos_inf, neg_inf, 0
+
+    as_str = series.astype("string").str.strip()
+    is_missing_str = as_str.isna() | (as_str == "") | as_str.str.lower().isin({"nan", "na", "null", "none"})
+    nan_before = int(is_missing_str.sum())
+
+    lower = as_str.str.lower()
+    is_pos_inf = lower.isin({"inf", "+inf", "infinity", "+infinity"})
+    is_neg_inf = lower.isin({"-inf", "-infinity"})
+    pos_inf = int(is_pos_inf.sum())
+    neg_inf = int(is_neg_inf.sum())
+
+    numeric = pd.to_numeric(as_str, errors="coerce").to_numpy(dtype=np.float64, copy=True)
+    numeric[is_pos_inf.to_numpy(dtype=bool, na_value=False)] = np.inf
+    numeric[is_neg_inf.to_numpy(dtype=bool, na_value=False)] = -np.inf
+    numeric = canonicalize_zero_float64(numeric)
+
+    unparseable_mask = np.isnan(numeric) & (
+        ~(is_missing_str | is_pos_inf | is_neg_inf).to_numpy(dtype=bool, na_value=False)
+    )
+    unparseable = int(unparseable_mask.sum())
+    return numeric, nan_before, pos_inf, neg_inf, unparseable
+
+
+def read_csv_text_chunks(csv_path: Path, header: RawHeaderInspection, chunk_size: int):
+    """Stream CSV chunks as decoded textual fields before any numeric parsing."""
+    return pd.read_csv(
+        csv_path,
+        header=0,
+        names=header.internal_names,
+        dtype=str,
+        keep_default_na=False,
+        na_filter=False,
+        chunksize=chunk_size,
+        encoding=header.encoding,
+        low_memory=False,
+    )

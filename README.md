@@ -32,10 +32,10 @@ pytest
 ## CLI Commands
 
 - **Available (Milestone 1B):** `python -m explainable_nids.cli audit` — Chunked raw CSV audit (schema, duplicates, conflicting labels, `±inf`/`NaN`, label mapping, and `psutil` RSS report)
-- **Planned (Milestone 1C):** `python -m explainable_nids.cli clean` — Deterministic cleaning and `float32` Parquet export *(not implemented yet)*
+- **Available (Milestone 1C):** `python -m explainable_nids.cli clean` — Streaming `float32` Parquet export (`data/processed/{features,metadata,manifests}` and `reports/tables/cleaning_summary.{json,md}`) without imputation, deduplication, or constant-feature removal
 
 ## Current Status
 
 - **Milestone 1A (Complete):** Repository scaffolding, Git hygiene, configuration, documentation, minimal package initialization, and configuration tests.
-- **Milestone 1B (Active):** Per-file/chunked data audit utilities, raw header inspection, `psutil` RSS monitoring, and minimal `audit` CLI.
-- **Milestone 1C (Pending):** Deterministic cleaning utilities and `float32` Parquet export (without imputation or full-dataset feature selection).
+- **Milestone 1B (Complete):** Per-file/chunked data audit utilities, raw header inspection, two-concept duplicate verification, `psutil` RSS monitoring, and `audit` CLI.
+- **Milestone 1C (Active):** Streaming data cleaning, identifier metadata separation, `float32` Parquet export with overflow/precision checks, atomic staging, and `clean` CLI.

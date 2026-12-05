@@ -35,14 +35,19 @@ This document records all dataset-handling rules to ensure reproducibility, zero
 - **Rule:** Audit and report negative values in features expected to be non-negative (e.g., `Flow Duration`, packet/byte counts, IATs, header lengths) as data-quality anomalies.
 - **No automatic row deletion:** Do not delete rows due to negative values without a documented, feature-specific justification.
 
-## 7. Identifier Metadata vs. Model Features
-- Non-predictive identifiers (if present in a release, e.g., `Flow ID`, `Source IP`, `Destination IP`, `Source Port` if treated carefully, `Timestamp`) must **never** be fed as model training features, as they leak capture-day/host identity.
-- If present in raw files, preserve them separately as audit metadata rather than silently discarding provenance.
+## 7. Identifier Metadata Separation & Column Group Contract
+- The cleaning manifest defines four **pairwise-disjoint** semantic column groups under `schema`:
+  1. `model_feature_columns`: eligible numeric predictive features (`float32`) only.
+  2. `target_columns`: `["label_15", "label_9"]` only.
+  3. `metadata_columns`: `["source_filename", ...identifier_columns..., "raw_label"]` (identifiers such as `Flow ID`, `Source IP`, `Destination IP`, `Timestamp`, plus `source_filename` and `raw_label`).
+  4. `lineage_columns`: `["source_file_id", "source_row_number"]`.
+- **Physical join keys vs. semantic membership:** `lineage_columns` physically appear in both `features/*.parquet` (`lineage_columns + model_feature_columns + target_columns`) and `metadata/*.parquet` (`lineage_columns + metadata_columns`) to guarantee 1-to-1 row alignment, but they never appear in `model_feature_columns` or `metadata_columns`. Reserved target/lineage/metadata names are rejected if encountered as feature columns in raw CSVs.
 
-## 8. Memory Efficiency & `psutil` RSS Monitoring
-- **Storage format:** Downcast verified numeric features to `float32` when writing cleaned Parquet outputs in M1C (never before checking `±inf` overflow/precision impacts).
-- **Execution style:** Process CSVs per file and in bounded chunks (`chunksize`) with limited concurrency.
-- **Actual memory measurement:** Use `psutil` to sample process Resident Set Size (RSS) at a documented sampling interval (e.g., per chunk / fixed timer) and log available host RAM prior to starting full runs. Target thresholds (e.g., keeping processing well under 8 GB total host RAM) are engineering targets verified by measurement, not guarantees.
+## 8. Memory Efficiency, Streaming Parquet & Publication Contract
+- **Storage format:** In Milestone 1C, eligible numeric features are validated against `float32` bounds (aborting on `float32` overflow or unparseable numeric strings), normalized (`-0.0 -> +0.0`, `±inf -> NaN` without imputation), and cast to `float32` while quantifying per-column precision loss (`max_abs`, `mean_abs`, `max_rel`, underflow count).
+- **Authoritative publication contract:** CSVs are streamed per file in bounded chunks (`chunksize`) using `pyarrow.parquet.ParquetWriter` into a temporary staging bundle (`.enids_clean_staging_*`), moved as one directory into a versioned run directory (`data/processed/runs/<run_id>/`), and linked/copied into top-level `data/processed/{features,metadata,manifests}` and `reports/tables/cleaning_summary.{json,md}` under backup-rollback protection. **`CURRENT_RUN.json` and the validated versioned run directory (`runs/<run_id>/` with `_SUCCESS.json` and matching `cleaning_manifest.json` SHA-256) are authoritative.** Top-level `features/`, `metadata/`, and `manifests/` directories are **convenience materializations** and must never independently be treated as a committed dataset during publication.
+- **Rollback & completion validation:** Completion markers (`runs/<run_id>/_SUCCESS.json`, `manifests/_SUCCESS.json`, and `CURRENT_RUN.json`) are written atomically via temp-file `os.replace` strictly **last**. Any failure during staging or publication rolls back top-level outputs and reports to the previous valid run, deletes the incomplete run directory, and cleans temporary/backup directories. `validate_completed_cleaning_output` verifies `CURRENT_RUN.json`, both `_SUCCESS.json` markers, manifest SHA-256 checksums, and Parquet row counts in both the authoritative `runs/<run_id>/` bundle and top-level materializations before accepting a run.
+- **Actual memory measurement:** `psutil` samples process Resident Set Size (RSS) at a documented interval and per-chunk checkpoints, logging host available RAM before runs. Target thresholds remain engineering targets verified by measurement, not guarantees.
 
 ## 9. Split Limitations (Context for Milestone 2)
 - While a stratified 80:20 train/test split is required for baseline comparability, random row-level stratification on flow datasets can split temporally adjacent flows from the same attack burst across train and test. This limitation will be documented alongside Milestone 2/3 results.

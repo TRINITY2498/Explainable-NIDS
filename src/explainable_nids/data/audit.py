@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import hashlib
 import json
 import tempfile
 from collections import Counter, defaultdict
@@ -16,8 +15,11 @@ import pandas as pd
 from explainable_nids.config import LabelMappingConfig
 from explainable_nids.data.schema import (
     RawHeaderInspection,
+    coerce_numeric_preserving_inf,
     inspect_csv_header,
     normalize_label_text,
+    read_csv_text_chunks,
+    sha256_file,
 )
 from explainable_nids.memory import (
     MemoryMonitor,
@@ -84,56 +86,6 @@ class _ColumnRunningStats:
         }
 
 
-def _sha256_file(path: Path, block_size: int = 1024 * 1024) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        while chunk := handle.read(block_size):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def _canonicalize_zero_float64(arr: np.ndarray) -> np.ndarray:
-    """Normalize -0.0 to +0.0 while keeping NaN, +inf, and -inf distinct."""
-    return np.where(arr == 0.0, 0.0, arr)
-
-
-def _coerce_numeric_preserving_inf(
-    series: pd.Series,
-) -> tuple[np.ndarray, int, int, int, int]:
-    """Canonicalize a decoded textual feature column to float64, keeping +inf/-inf/NaN distinct.
-
-    Returns:
-        (float64_arr, nan_before, pos_inf, neg_inf, unparseable_count)
-    """
-    if pd.api.types.is_numeric_dtype(series.dtype):
-        vals = _canonicalize_zero_float64(series.to_numpy(dtype=np.float64, copy=True))
-        nan_before = int(np.isnan(vals).sum())
-        pos_inf = int(np.isposinf(vals).sum())
-        neg_inf = int(np.isneginf(vals).sum())
-        return vals, nan_before, pos_inf, neg_inf, 0
-
-    as_str = series.astype("string").str.strip()
-    is_missing_str = as_str.isna() | (as_str == "") | as_str.str.lower().isin({"nan", "na", "null", "none"})
-    nan_before = int(is_missing_str.sum())
-
-    lower = as_str.str.lower()
-    is_pos_inf = lower.isin({"inf", "+inf", "infinity", "+infinity"})
-    is_neg_inf = lower.isin({"-inf", "-infinity"})
-    pos_inf = int(is_pos_inf.sum())
-    neg_inf = int(is_neg_inf.sum())
-
-    numeric = pd.to_numeric(as_str, errors="coerce").to_numpy(dtype=np.float64, copy=True)
-    numeric[is_pos_inf.to_numpy(dtype=bool, na_value=False)] = np.inf
-    numeric[is_neg_inf.to_numpy(dtype=bool, na_value=False)] = -np.inf
-    numeric = _canonicalize_zero_float64(numeric)
-
-    unparseable_mask = np.isnan(numeric) & (
-        ~(is_missing_str | is_pos_inf | is_neg_inf).to_numpy(dtype=bool, na_value=False)
-    )
-    unparseable = int(unparseable_mask.sum())
-    return numeric, nan_before, pos_inf, neg_inf, unparseable
-
-
 def _compute_split_hashes(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     """Compute two 64-bit candidate hashes per row using disjoint column halves."""
     if df.shape[1] == 0:
@@ -160,21 +112,6 @@ def _compute_split_hashes(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
     return h1, h2
 
 
-def _read_csv_chunks(csv_path: Path, header: RawHeaderInspection, chunk_size: int):
-    """Stream CSV chunks as raw decoded textual fields before any numeric parsing."""
-    return pd.read_csv(
-        csv_path,
-        header=0,
-        names=header.internal_names,
-        dtype=str,
-        keep_default_na=False,
-        na_filter=False,
-        chunksize=chunk_size,
-        encoding=header.encoding,
-        low_memory=False,
-    )
-
-
 def _canonicalize_chunk_for_audit(
     chunk: pd.DataFrame,
     header: RawHeaderInspection,
@@ -192,7 +129,7 @@ def _canonicalize_chunk_for_audit(
         raw_hash_cols[iname] = series.astype(str)
 
         if col_spec.role == "feature":
-            raw_arr, nan_b, pos_inf, neg_inf, unparseable = _coerce_numeric_preserving_inf(series)
+            raw_arr, nan_b, pos_inf, neg_inf, unparseable = coerce_numeric_preserving_inf(series)
             # Feature-vector view normalizes ±inf -> NaN (no statistical imputation).
             feat_hash_cols[iname] = np.where(np.isinf(raw_arr), np.nan, raw_arr)
 
@@ -432,7 +369,7 @@ def _audit_single_file_phase1(
     """Stream-audit a single CSV file and write 22-byte candidate hash indices to disk."""
     header = inspect_csv_header(csv_path)
     file_size_bytes = csv_path.stat().st_size
-    sha256 = _sha256_file(csv_path)
+    sha256 = sha256_file(csv_path)
 
     col_stats: dict[str, _ColumnRunningStats] = {
         col.internal_name: _ColumnRunningStats(
@@ -459,7 +396,7 @@ def _audit_single_file_phase1(
 
     label_col = header.label_column_internal
 
-    for chunk_idx, chunk in enumerate(_read_csv_chunks(csv_path, header, chunk_size)):
+    for chunk_idx, chunk in enumerate(read_csv_text_chunks(csv_path, header, chunk_size)):
         chunk_count += 1
         chunk_rows = len(chunk)
 
@@ -635,7 +572,7 @@ def _verify_candidates_phase2(
         label_col = header.label_column_internal
         row_offset = 0
 
-        for chunk_idx, chunk in enumerate(_read_csv_chunks(csv_path, header, chunk_size)):
+        for chunk_idx, chunk in enumerate(read_csv_text_chunks(csv_path, header, chunk_size)):
             chunk_len = len(chunk)
             chunk_end = row_offset + chunk_len
             local_raw_rows = [r - row_offset for r in raw_set if row_offset <= r < chunk_end]
