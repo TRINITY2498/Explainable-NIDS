@@ -29,15 +29,13 @@ python -m pip install -e ".[dev]"
 pytest
 ```
 
-## Planned CLI Commands (Not Yet Implemented in M1A)
+## CLI Commands
 
-> **Note:** `src/explainable_nids/cli.py` is not implemented yet in Milestone 1A. The commands below are planned for subsequent milestones:
-
-- **Planned (Milestone 1B):** `python -m explainable_nids.cli audit` — Chunked raw CSV audit (schema, duplicates, `±inf`/`NaN`, label mapping, and `psutil` RSS report)
-- **Planned (Milestone 1C):** `python -m explainable_nids.cli clean` — Deterministic cleaning and `float32` Parquet export
+- **Available (Milestone 1B):** `python -m explainable_nids.cli audit` — Chunked raw CSV audit (schema, duplicates, conflicting labels, `±inf`/`NaN`, label mapping, and `psutil` RSS report)
+- **Planned (Milestone 1C):** `python -m explainable_nids.cli clean` — Deterministic cleaning and `float32` Parquet export *(not implemented yet)*
 
 ## Current Status
 
 - **Milestone 1A (Complete):** Repository scaffolding, Git hygiene, configuration, documentation, minimal package initialization, and configuration tests.
-- **Milestone 1B (Pending):** Per-file/chunked data audit utilities, schema inspection, and `psutil` RSS monitoring.
+- **Milestone 1B (Active):** Per-file/chunked data audit utilities, raw header inspection, `psutil` RSS monitoring, and minimal `audit` CLI.
 - **Milestone 1C (Pending):** Deterministic cleaning utilities and `float32` Parquet export (without imputation or full-dataset feature selection).

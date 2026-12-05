@@ -17,12 +17,14 @@ This document records all dataset-handling rules to ensure reproducibility, zero
 - **Rule (`±inf -> NaN`):** Convert `+inf` and `-inf` to `NaN` during Milestone 1 audit/cleaning, while logging separate per-column counts of original `NaN`, `+inf`, and `-inf` beforehand.
 - **No Milestone 1 imputation:** Do **not** run mean/median/mode or any statistical imputation in Milestone 1. Imputation (if needed) must be fitted strictly on training data in Milestone 2.
 
-## 4. Duplicate Rows
-- **Rule:** Audit exact duplicate rows and detect conflicting-label records (identical feature vectors assigned different labels).
-- **Reporting granularity:** Explicitly distinguish and report duplicate counts:
-  1. Within individual processing chunks (if chunked)
-  2. Across each complete CSV file
-  3. Across all files in the canonical release
+## 4. Duplicate Rows (Two Distinct Concepts)
+- **Concept 1 — Exact Raw-Record Duplicates:** Compare all original CSV cell values as decoded textual fields at exact original positions **prior to numeric parsing or float conversion**, preserving whitespace, textual numeric formatting (`"80"` vs `"80.0"` vs `"80.00"`), integers $> 2^{53}$, empty fields vs `"NaN"`, identifier metadata (`Flow ID`, `Source IP`, `Destination IP`, `Timestamp`), duplicate-header positions, and raw unstripped labels. Records differing only in identifiers or textual formatting are **not** exact raw-record duplicates.
+- **Concept 2 — Model Feature-Vector Duplicates:** Compare candidate model features only (excluding identifier metadata; `±inf` normalized to `NaN`), separated into:
+  - *Matching-label feature duplicates* (same feature vector + matching trimmed label)
+  - *Conflicting-label feature groups* (same feature vector + `>= 2` distinct trimmed labels)
+  - Neither is reported as an exact raw-record duplicate.
+- **Counting Definitions & Scope Overlap:** Distinguish `duplicate_groups`, `excess_duplicate_rows` ($\sum (c - 1)$), and `total_rows_in_duplicate_groups` ($\sum c$) across `within_chunk`, `within_file`, `cross_file`, and `global`. Because `within_chunk` overlaps `within_file` and `within_file` overlaps `cross_file`, `global` counts are computed directly on verified global equivalence classes and are never obtained by summing overlapping counts.
+- **Candidate Hashing + Exact Verification:** Phase 1 uses 128-bit split-column hashing out-of-core to locate candidate rows (`hash count >= 2`); Phase 2 re-streams candidate rows and verifies exact immutable value-tuple equality, detecting and reporting any hash collisions.
 - **No silent deletion:** Do not drop duplicates in Milestone 1 unless an explicit, documented policy is approved after inspecting M1B audit results.
 
 ## 5. Constant / Zero-Variance Features
