@@ -1,0 +1,44 @@
+:root {
+  /* Core Dark Research Canvas */
+  --bg-canvas: #090d16;
+  --bg-sidebar: #0c1220;
+  --bg-surface: #111827;
+  --bg-surface-elevated: #162032;
+  --bg-well: #0b111d;
+
+  /* Borders */
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(148, 163, 184, 0.24);
+
+  /* Typography */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Restrained Scientific Accents */
+  --accent-primary: #38bdf8;
+  --accent-primary-soft: rgba(56, 189, 248, 0.12);
+  --accent-secondary: #818cf8;
+  --accent-secondary-soft: rgba(129, 140, 248, 0.12);
+
+  /* Semantic Status Tokens */
+  --status-completed-fg: #34d399;
+  --status-completed-bg: rgba(52, 211, 153, 0.12);
+  --status-pending-fg: #fbbf24;
+  --status-pending-bg: rgba(251, 191, 36, 0.12);
+  --status-disconnected-fg: #94a3b8;
+  --status-disconnected-bg: rgba(148, 163, 184, 0.14);
+  --status-info-fg: #38bdf8;
+  --status-info-bg: rgba(56, 189, 248, 0.12);
+
+  /* Fonts */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, "Courier New", monospace;
+
+  /* Spacing & Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --sidebar-width: 268px;
+  --topbar-height: 64px;
+}
