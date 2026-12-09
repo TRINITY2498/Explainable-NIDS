@@ -1,0 +1,289 @@
+{
+  "manifest_version": 1,
+  "generated_at_utc": "2026-12-09T17:44:17.624025+00:00",
+  "split_run_id": "split_e6bb165ed962",
+  "task_name": "task_a_label_15",
+  "dataset_run_id": "run_1a7f44031798",
+  "cleaning_manifest_sha256": "02da53fff79df76a47e9556a9996a855bc8c39e2512dce7b6cda7db9c40b3445",
+  "split_parameters": {
+    "target_column": "label_15",
+    "strategy": "StratifiedShuffleSplit",
+    "test_size": 0.2,
+    "train_size": 0.8,
+    "random_state": 42,
+    "lineage_columns": [
+      "source_file_id",
+      "source_row_number"
+    ],
+    "rare_class_threshold": 100
+  },
+  "row_counts": {
+    "total_rows": 2830743,
+    "train_rows": 2264594,
+    "test_rows": 566149,
+    "lineage_overlap_count": 0,
+    "train_fraction": 0.8,
+    "test_fraction": 0.2
+  },
+  "feature_schema": {
+    "model_feature_columns": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Bwd PSH Flags",
+      "Fwd URG Flags",
+      "Bwd URG Flags",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Min Packet Length",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWE Flag Count",
+      "ECE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Fwd Avg Bytes/Bulk",
+      "Fwd Avg Packets/Bulk",
+      "Fwd Avg Bulk Rate",
+      "Bwd Avg Bytes/Bulk",
+      "Bwd Avg Packets/Bulk",
+      "Bwd Avg Bulk Rate",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "act_data_pkt_fwd",
+      "min_seg_size_forward",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min"
+    ],
+    "target_columns": [
+      "label_15",
+      "label_9"
+    ],
+    "metadata_columns": [
+      "source_filename",
+      "raw_label"
+    ],
+    "lineage_columns": [
+      "source_file_id",
+      "source_row_number"
+    ]
+  },
+  "observed_classes": [
+    "BENIGN",
+    "DoS Hulk",
+    "DoS GoldenEye",
+    "DoS slowloris",
+    "DoS Slowhttptest",
+    "DDoS",
+    "PortScan",
+    "FTP-Patator",
+    "SSH-Patator",
+    "Bot",
+    "Web Attack - Brute Force",
+    "Web Attack - XSS",
+    "Web Attack - Sql Injection",
+    "Infiltration",
+    "Heartbleed"
+  ],
+  "rare_classes": [
+    "Web Attack - Sql Injection",
+    "Infiltration",
+    "Heartbleed"
+  ],
+  "class_distribution": {
+    "BENIGN": {
+      "total": 2273097,
+      "train": 1818477,
+      "test": 454620,
+      "train_ratio": 0.8,
+      "test_ratio": 0.2,
+      "dataset_share": 0.803004
+    },
+    "DoS Hulk": {
+      "total": 231073,
+      "train": 184858,
+      "test": 46215,
+      "train_ratio": 0.799998,
+      "test_ratio": 0.200002,
+      "dataset_share": 0.08163
+    },
+    "DoS GoldenEye": {
+      "total": 10293,
+      "train": 8234,
+      "test": 2059,
+      "train_ratio": 0.799961,
+      "test_ratio": 0.200039,
+      "dataset_share": 0.003636
+    },
+    "DoS slowloris": {
+      "total": 5796,
+      "train": 4637,
+      "test": 1159,
+      "train_ratio": 0.800035,
+      "test_ratio": 0.199965,
+      "dataset_share": 0.002048
+    },
+    "DoS Slowhttptest": {
+      "total": 5499,
+      "train": 4399,
+      "test": 1100,
+      "train_ratio": 0.799964,
+      "test_ratio": 0.200036,
+      "dataset_share": 0.001943
+    },
+    "DDoS": {
+      "total": 128027,
+      "train": 102421,
+      "test": 25606,
+      "train_ratio": 0.799995,
+      "test_ratio": 0.200005,
+      "dataset_share": 0.045227
+    },
+    "PortScan": {
+      "total": 158930,
+      "train": 127144,
+      "test": 31786,
+      "train_ratio": 0.8,
+      "test_ratio": 0.2,
+      "dataset_share": 0.056144
+    },
+    "FTP-Patator": {
+      "total": 7938,
+      "train": 6350,
+      "test": 1588,
+      "train_ratio": 0.79995,
+      "test_ratio": 0.20005,
+      "dataset_share": 0.002804
+    },
+    "SSH-Patator": {
+      "total": 5897,
+      "train": 4718,
+      "test": 1179,
+      "train_ratio": 0.800068,
+      "test_ratio": 0.199932,
+      "dataset_share": 0.002083
+    },
+    "Bot": {
+      "total": 1966,
+      "train": 1573,
+      "test": 393,
+      "train_ratio": 0.800102,
+      "test_ratio": 0.199898,
+      "dataset_share": 0.000695
+    },
+    "Web Attack - Brute Force": {
+      "total": 1507,
+      "train": 1206,
+      "test": 301,
+      "train_ratio": 0.800265,
+      "test_ratio": 0.199735,
+      "dataset_share": 0.000532
+    },
+    "Web Attack - XSS": {
+      "total": 652,
+      "train": 522,
+      "test": 130,
+      "train_ratio": 0.800613,
+      "test_ratio": 0.199387,
+      "dataset_share": 0.00023
+    },
+    "Web Attack - Sql Injection": {
+      "total": 21,
+      "train": 17,
+      "test": 4,
+      "train_ratio": 0.809524,
+      "test_ratio": 0.190476,
+      "dataset_share": 7e-06
+    },
+    "Infiltration": {
+      "total": 36,
+      "train": 29,
+      "test": 7,
+      "train_ratio": 0.805556,
+      "test_ratio": 0.194444,
+      "dataset_share": 1.3e-05
+    },
+    "Heartbleed": {
+      "total": 11,
+      "train": 9,
+      "test": 2,
+      "train_ratio": 0.818182,
+      "test_ratio": 0.181818,
+      "dataset_share": 4e-06
+    }
+  },
+  "outputs": {
+    "train_indices": {
+      "relpath": "train_indices.parquet",
+      "rows": 2264594,
+      "sha256": "c5a93cddd0d48988807004c391ba3999d52e283b512ec0073431066004ea72a4"
+    },
+    "test_indices": {
+      "relpath": "test_indices.parquet",
+      "rows": 566149,
+      "sha256": "c2bfdf4b4e9b3459852387bf3e3cb0aee3f3db964947a235c56600eaa8eb3a0e"
+    }
+  },
+  "memory_usage": {
+    "method": "psutil.Process.memory_info().rss sampled via background timer and explicit per-chunk checkpoints",
+    "sampling_interval_sec": 0.25,
+    "initial_rss_mb": 160.89,
+    "peak_rss_mb": 386.55,
+    "final_rss_mb": 319.13,
+    "sample_count": 98,
+    "host_total_mb": 7985.69,
+    "host_available_at_start_mb": 765.7,
+    "host_available_at_end_mb": 1129.89
+  },
+  "execution_time_sec": 21.893
+}

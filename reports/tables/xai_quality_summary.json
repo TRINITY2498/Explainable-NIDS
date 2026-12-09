@@ -1,0 +1,1869 @@
+{
+  "generated_at_utc": "2026-12-09T18:46:16.298993+00:00",
+  "scope": "bounded_test_samples_from_class_capped_m3_models",
+  "requested_count": 6,
+  "completed_count": 6,
+  "incomplete": [],
+  "results": [
+    {
+      "xai_run_id": "xai_rf_34f53c7cf4",
+      "model_run_id": "model_rf_c1cc7ea09b",
+      "model_key": "rf",
+      "model_display_name": "Random Forest",
+      "target_column": "label_9",
+      "dataset_run_id": "run_1a7f44031798",
+      "split_run_id": "split_5d7b23b8726f",
+      "sampling_mode": "class_capped_subset",
+      "explanation_scope": "bounded_test_sample_only",
+      "explained_instance_count": 5,
+      "background_sample_count": 60,
+      "mlp_background_sample_count": null,
+      "lime_num_samples": 500,
+      "input_feature_count": 77,
+      "retained_feature_count": 65,
+      "retained_feature_names": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Fwd IAT Min",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd IAT Min",
+        "Fwd PSH Flags",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Min Packet Length",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "URG Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Subflow Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Init_Win_bytes_forward",
+        "Init_Win_bytes_backward",
+        "act_data_pkt_fwd",
+        "min_seg_size_forward",
+        "Active Mean",
+        "Active Std",
+        "Active Max",
+        "Active Min",
+        "Idle Mean",
+        "Idle Std",
+        "Idle Max",
+        "Idle Min"
+      ],
+      "shap_method": {
+        "explainer_class": "shap.TreeExplainer",
+        "output_space": "probability",
+        "computational_limits": {
+          "scope": "bounded_test_sample",
+          "explained_instances": 5,
+          "background_samples_used_by_tree_path": "tree_path_dependent"
+        }
+      },
+      "additivity": {
+        "status": "passed",
+        "available": true,
+        "output_space": "probability",
+        "tolerance": 0.0001,
+        "instance_count": 5,
+        "max_abs_residual_predicted_class": 3.3306690738754696e-16,
+        "mean_abs_residual_predicted_class": 2.220446049250313e-16,
+        "max_abs_residual_all_classes": 1.3350431871117507e-14,
+        "per_instance_predicted_class_residuals": [
+          2.220446049250313e-16,
+          2.220446049250313e-16,
+          2.220446049250313e-16,
+          3.3306690738754696e-16,
+          1.1102230246251565e-16
+        ]
+      },
+      "jaccard_agreement": {
+        "mean_jaccard_at_5": 0.207936,
+        "min_jaccard_at_5": 0.0,
+        "max_jaccard_at_5": 0.428571,
+        "mean_jaccard_at_10": 0.287675,
+        "min_jaccard_at_10": 0.176471,
+        "max_jaccard_at_10": 0.428571
+      },
+      "stability": {
+        "lime_multi_seed": {
+          "seeds": [
+            42,
+            143
+          ],
+          "mean_jaccard_at_5": 0.365079,
+          "mean_jaccard_at_10": 0.367346,
+          "mean_spearman_rho": 0.410953
+        },
+        "perturbation": {
+          "noise_scale_fraction_of_train_std": 0.01,
+          "prediction_match_count": 3,
+          "total_instances": 5,
+          "prediction_match_rate": 0.6,
+          "shap_mean_jaccard_at_5": 0.571429,
+          "shap_mean_jaccard_at_10": 0.537995,
+          "shap_mean_spearman_rho": 0.748252,
+          "lime_mean_jaccard_at_5": 0.265873,
+          "lime_mean_jaccard_at_10": 0.310317,
+          "lime_mean_spearman_rho": 0.364126
+        }
+      },
+      "per_class_summary": {
+        "Benign": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.25,
+          "mean_shap_lime_jaccard_10": 0.333333,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        },
+        "DoS": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.0,
+          "mean_shap_lime_jaccard_10": 0.25,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 0.428571
+        },
+        "DDoS": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.428571,
+          "mean_shap_lime_jaccard_10": 0.428571,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        },
+        "PortScan": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.25,
+          "mean_shap_lime_jaccard_10": 0.176471,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        },
+        "Brute Force": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.25,
+          "mean_lime_multi_seed_jaccard_5": 0.111111,
+          "mean_shap_perturbation_jaccard_5": 0.428571
+        }
+      },
+      "top_global_features": [
+        {
+          "rank": 1,
+          "feature_name": "Destination Port",
+          "attribution": 0.12396,
+          "abs_attribution": 0.12396
+        },
+        {
+          "rank": 2,
+          "feature_name": "min_seg_size_forward",
+          "attribution": 0.03724,
+          "abs_attribution": 0.03724
+        },
+        {
+          "rank": 3,
+          "feature_name": "Total Length of Fwd Packets",
+          "attribution": 0.036981,
+          "abs_attribution": 0.036981
+        },
+        {
+          "rank": 4,
+          "feature_name": "Bwd Packet Length Min",
+          "attribution": 0.035397,
+          "abs_attribution": 0.035397
+        },
+        {
+          "rank": 5,
+          "feature_name": "Fwd Packet Length Max",
+          "attribution": 0.032137,
+          "abs_attribution": 0.032137
+        },
+        {
+          "rank": 6,
+          "feature_name": "Init_Win_bytes_backward",
+          "attribution": 0.030891,
+          "abs_attribution": 0.030891
+        },
+        {
+          "rank": 7,
+          "feature_name": "Bwd Packets/s",
+          "attribution": 0.03006,
+          "abs_attribution": 0.03006
+        },
+        {
+          "rank": 8,
+          "feature_name": "Subflow Fwd Bytes",
+          "attribution": 0.027381,
+          "abs_attribution": 0.027381
+        },
+        {
+          "rank": 9,
+          "feature_name": "Avg Fwd Segment Size",
+          "attribution": 0.026722,
+          "abs_attribution": 0.026722
+        },
+        {
+          "rank": 10,
+          "feature_name": "Bwd Packet Length Std",
+          "attribution": 0.024922,
+          "abs_attribution": 0.024922
+        },
+        {
+          "rank": 11,
+          "feature_name": "Fwd Packet Length Mean",
+          "attribution": 0.024436,
+          "abs_attribution": 0.024436
+        },
+        {
+          "rank": 12,
+          "feature_name": "Packet Length Variance",
+          "attribution": 0.022052,
+          "abs_attribution": 0.022052
+        },
+        {
+          "rank": 13,
+          "feature_name": "Packet Length Std",
+          "attribution": 0.021779,
+          "abs_attribution": 0.021779
+        },
+        {
+          "rank": 14,
+          "feature_name": "Packet Length Mean",
+          "attribution": 0.021057,
+          "abs_attribution": 0.021057
+        },
+        {
+          "rank": 15,
+          "feature_name": "Total Fwd Packets",
+          "attribution": 0.019729,
+          "abs_attribution": 0.019729
+        },
+        {
+          "rank": 16,
+          "feature_name": "Average Packet Size",
+          "attribution": 0.018624,
+          "abs_attribution": 0.018624
+        },
+        {
+          "rank": 17,
+          "feature_name": "Bwd Packet Length Mean",
+          "attribution": 0.018247,
+          "abs_attribution": 0.018247
+        },
+        {
+          "rank": 18,
+          "feature_name": "Bwd Packet Length Max",
+          "attribution": 0.017292,
+          "abs_attribution": 0.017292
+        },
+        {
+          "rank": 19,
+          "feature_name": "Avg Bwd Segment Size",
+          "attribution": 0.016993,
+          "abs_attribution": 0.016993
+        },
+        {
+          "rank": 20,
+          "feature_name": "Subflow Fwd Packets",
+          "attribution": 0.015576,
+          "abs_attribution": 0.015576
+        }
+      ],
+      "generated_at_utc": "2026-12-09T18:45:58.669483+00:00",
+      "execution_time_sec": 1.403,
+      "memory_usage": {
+        "method": "psutil.Process.memory_info().rss sampled via background timer and explicit per-chunk checkpoints",
+        "sampling_interval_sec": 0.25,
+        "initial_rss_mb": 487.73,
+        "peak_rss_mb": 497.43,
+        "final_rss_mb": 497.43,
+        "sample_count": 9,
+        "host_total_mb": 7985.69,
+        "host_available_at_start_mb": 1009.27,
+        "host_available_at_end_mb": 1002.05
+      }
+    },
+    {
+      "xai_run_id": "xai_xgboost_e735b796a4",
+      "model_run_id": "model_xgboost_7c17ed0f40",
+      "model_key": "xgboost",
+      "model_display_name": "XGBoost (hist)",
+      "target_column": "label_9",
+      "dataset_run_id": "run_1a7f44031798",
+      "split_run_id": "split_5d7b23b8726f",
+      "sampling_mode": "class_capped_subset",
+      "explanation_scope": "bounded_test_sample_only",
+      "explained_instance_count": 5,
+      "background_sample_count": 60,
+      "mlp_background_sample_count": null,
+      "lime_num_samples": 500,
+      "input_feature_count": 77,
+      "retained_feature_count": 65,
+      "retained_feature_names": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Fwd IAT Min",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd IAT Min",
+        "Fwd PSH Flags",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Min Packet Length",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "URG Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Subflow Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Init_Win_bytes_forward",
+        "Init_Win_bytes_backward",
+        "act_data_pkt_fwd",
+        "min_seg_size_forward",
+        "Active Mean",
+        "Active Std",
+        "Active Max",
+        "Active Min",
+        "Idle Mean",
+        "Idle Std",
+        "Idle Max",
+        "Idle Min"
+      ],
+      "shap_method": {
+        "explainer_class": "shap.TreeExplainer",
+        "output_space": "raw_margin_log_odds",
+        "computational_limits": {
+          "scope": "bounded_test_sample",
+          "explained_instances": 5,
+          "background_samples_used_by_tree_path": "tree_path_dependent"
+        }
+      },
+      "additivity": {
+        "status": "passed",
+        "available": true,
+        "output_space": "raw_margin_log_odds",
+        "tolerance": 0.0001,
+        "instance_count": 5,
+        "max_abs_residual_predicted_class": 2.030872565228492e-06,
+        "mean_abs_residual_predicted_class": 1.0776580893434585e-06,
+        "max_abs_residual_all_classes": 2.4147448129951954e-06,
+        "per_instance_predicted_class_residuals": [
+          8.692150004208088e-07,
+          2.030872565228492e-06,
+          8.856877684593201e-07,
+          2.588203642517328e-07,
+          1.3436947483569384e-06
+        ]
+      },
+      "jaccard_agreement": {
+        "mean_jaccard_at_5": 0.202381,
+        "min_jaccard_at_5": 0.111111,
+        "max_jaccard_at_5": 0.428571,
+        "mean_jaccard_at_10": 0.258263,
+        "min_jaccard_at_10": 0.176471,
+        "max_jaccard_at_10": 0.428571
+      },
+      "stability": {
+        "lime_multi_seed": {
+          "seeds": [
+            42,
+            143
+          ],
+          "mean_jaccard_at_5": 0.392857,
+          "mean_jaccard_at_10": 0.226144,
+          "mean_spearman_rho": 0.218138
+        },
+        "perturbation": {
+          "noise_scale_fraction_of_train_std": 0.01,
+          "prediction_match_count": 3,
+          "total_instances": 5,
+          "prediction_match_rate": 0.6,
+          "shap_mean_jaccard_at_5": 0.621428,
+          "shap_mean_jaccard_at_10": 0.731935,
+          "shap_mean_spearman_rho": 0.970881,
+          "lime_mean_jaccard_at_5": 0.428571,
+          "lime_mean_jaccard_at_10": 0.395787,
+          "lime_mean_spearman_rho": 0.483969
+        }
+      },
+      "per_class_summary": {
+        "Benign": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.176471,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 1.0
+        },
+        "DoS": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.333333,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 0.25
+        },
+        "DDoS": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.25,
+          "mean_shap_lime_jaccard_10": 0.428571,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 0.428571
+        },
+        "PortScan": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.428571,
+          "mean_shap_lime_jaccard_10": 0.176471,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 1.0
+        },
+        "Brute Force": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.176471,
+          "mean_lime_multi_seed_jaccard_5": 0.25,
+          "mean_shap_perturbation_jaccard_5": 0.428571
+        }
+      },
+      "top_global_features": [
+        {
+          "rank": 1,
+          "feature_name": "Destination Port",
+          "attribution": 1.591374,
+          "abs_attribution": 1.591374
+        },
+        {
+          "rank": 2,
+          "feature_name": "min_seg_size_forward",
+          "attribution": 0.608336,
+          "abs_attribution": 0.608336
+        },
+        {
+          "rank": 3,
+          "feature_name": "Bwd Packets/s",
+          "attribution": 0.571801,
+          "abs_attribution": 0.571801
+        },
+        {
+          "rank": 4,
+          "feature_name": "Init_Win_bytes_backward",
+          "attribution": 0.504266,
+          "abs_attribution": 0.504266
+        },
+        {
+          "rank": 5,
+          "feature_name": "Fwd Packet Length Max",
+          "attribution": 0.38742,
+          "abs_attribution": 0.38742
+        },
+        {
+          "rank": 6,
+          "feature_name": "PSH Flag Count",
+          "attribution": 0.303578,
+          "abs_attribution": 0.303578
+        },
+        {
+          "rank": 7,
+          "feature_name": "Init_Win_bytes_forward",
+          "attribution": 0.297458,
+          "abs_attribution": 0.297458
+        },
+        {
+          "rank": 8,
+          "feature_name": "act_data_pkt_fwd",
+          "attribution": 0.272526,
+          "abs_attribution": 0.272526
+        },
+        {
+          "rank": 9,
+          "feature_name": "Total Fwd Packets",
+          "attribution": 0.265442,
+          "abs_attribution": 0.265442
+        },
+        {
+          "rank": 10,
+          "feature_name": "Total Length of Fwd Packets",
+          "attribution": 0.238136,
+          "abs_attribution": 0.238136
+        },
+        {
+          "rank": 11,
+          "feature_name": "Total Backward Packets",
+          "attribution": 0.237243,
+          "abs_attribution": 0.237243
+        },
+        {
+          "rank": 12,
+          "feature_name": "Bwd Packet Length Mean",
+          "attribution": 0.20081,
+          "abs_attribution": 0.20081
+        },
+        {
+          "rank": 13,
+          "feature_name": "FIN Flag Count",
+          "attribution": 0.194695,
+          "abs_attribution": 0.194695
+        },
+        {
+          "rank": 14,
+          "feature_name": "Fwd Packet Length Mean",
+          "attribution": 0.182942,
+          "abs_attribution": 0.182942
+        },
+        {
+          "rank": 15,
+          "feature_name": "Flow Packets/s",
+          "attribution": 0.174992,
+          "abs_attribution": 0.174992
+        },
+        {
+          "rank": 16,
+          "feature_name": "Fwd Header Length",
+          "attribution": 0.147742,
+          "abs_attribution": 0.147742
+        },
+        {
+          "rank": 17,
+          "feature_name": "Flow Bytes/s",
+          "attribution": 0.145667,
+          "abs_attribution": 0.145667
+        },
+        {
+          "rank": 18,
+          "feature_name": "Flow IAT Min",
+          "attribution": 0.14388,
+          "abs_attribution": 0.14388
+        },
+        {
+          "rank": 19,
+          "feature_name": "Fwd Packets/s",
+          "attribution": 0.137064,
+          "abs_attribution": 0.137064
+        },
+        {
+          "rank": 20,
+          "feature_name": "Bwd Packet Length Min",
+          "attribution": 0.110845,
+          "abs_attribution": 0.110845
+        }
+      ],
+      "generated_at_utc": "2026-12-09T18:45:59.984924+00:00",
+      "execution_time_sec": 0.964,
+      "memory_usage": {
+        "method": "psutil.Process.memory_info().rss sampled via background timer and explicit per-chunk checkpoints",
+        "sampling_interval_sec": 0.25,
+        "initial_rss_mb": 488.56,
+        "peak_rss_mb": 504.32,
+        "final_rss_mb": 504.32,
+        "sample_count": 8,
+        "host_total_mb": 7985.69,
+        "host_available_at_start_mb": 1009.21,
+        "host_available_at_end_mb": 986.85
+      }
+    },
+    {
+      "xai_run_id": "xai_mlp_be8b0cb3f4",
+      "model_run_id": "model_mlp_8f41e6f666",
+      "model_key": "mlp",
+      "model_display_name": "Multi-Layer Perceptron (MLP)",
+      "target_column": "label_9",
+      "dataset_run_id": "run_1a7f44031798",
+      "split_run_id": "split_5d7b23b8726f",
+      "sampling_mode": "class_capped_subset",
+      "explanation_scope": "bounded_test_sample_only",
+      "explained_instance_count": 5,
+      "background_sample_count": 60,
+      "mlp_background_sample_count": 15,
+      "lime_num_samples": 500,
+      "input_feature_count": 77,
+      "retained_feature_count": 65,
+      "retained_feature_names": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Fwd IAT Min",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd IAT Min",
+        "Fwd PSH Flags",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Min Packet Length",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "URG Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Subflow Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Init_Win_bytes_forward",
+        "Init_Win_bytes_backward",
+        "act_data_pkt_fwd",
+        "min_seg_size_forward",
+        "Active Mean",
+        "Active Std",
+        "Active Max",
+        "Active Min",
+        "Idle Mean",
+        "Idle Std",
+        "Idle Max",
+        "Idle Min"
+      ],
+      "shap_method": {
+        "explainer_class": "shap.PermutationExplainer",
+        "output_space": "probability",
+        "justification": "TreeExplainer supports only tree ensembles; MLP uses model-agnostic PermutationExplainer over a bounded training background subset.",
+        "computational_limits": {
+          "scope": "bounded_test_sample_and_tiny_background",
+          "explained_instances": 5,
+          "background_samples": 15,
+          "max_evals_per_instance": 131
+        }
+      },
+      "additivity": {
+        "status": "unavailable",
+        "available": false,
+        "reason": "TreeSHAP additivity check applies only to supported TreeExplainer models (RF and XGBoost); MLP uses model-agnostic PermutationExplainer.",
+        "output_space": "probability (PermutationExplainer)"
+      },
+      "jaccard_agreement": {
+        "mean_jaccard_at_5": 0.138889,
+        "min_jaccard_at_5": 0.111111,
+        "max_jaccard_at_5": 0.25,
+        "mean_jaccard_at_10": 0.165033,
+        "min_jaccard_at_10": 0.111111,
+        "max_jaccard_at_10": 0.25
+      },
+      "stability": {
+        "lime_multi_seed": {
+          "seeds": [
+            42,
+            143
+          ],
+          "mean_jaccard_at_5": 0.230159,
+          "mean_jaccard_at_10": 0.182749,
+          "mean_spearman_rho": 0.148601
+        },
+        "perturbation": {
+          "noise_scale_fraction_of_train_std": 0.01,
+          "prediction_match_count": 5,
+          "total_instances": 5,
+          "prediction_match_rate": 1.0,
+          "shap_mean_jaccard_at_5": 0.5,
+          "shap_mean_jaccard_at_10": 0.374359,
+          "shap_mean_spearman_rho": 0.640809,
+          "lime_mean_jaccard_at_5": 0.265873,
+          "lime_mean_jaccard_at_10": 0.306723,
+          "lime_mean_spearman_rho": 0.460315
+        }
+      },
+      "per_class_summary": {
+        "Benign": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.176471,
+          "mean_lime_multi_seed_jaccard_5": 0.25,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        },
+        "DoS": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.25,
+          "mean_shap_lime_jaccard_10": 0.111111,
+          "mean_lime_multi_seed_jaccard_5": 0.25,
+          "mean_shap_perturbation_jaccard_5": 0.25
+        },
+        "DDoS": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.176471,
+          "mean_lime_multi_seed_jaccard_5": 0.111111,
+          "mean_shap_perturbation_jaccard_5": 0.25
+        },
+        "PortScan": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.25,
+          "mean_lime_multi_seed_jaccard_5": 0.111111,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        },
+        "Brute Force": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.111111,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        }
+      },
+      "top_global_features": [
+        {
+          "rank": 1,
+          "feature_name": "min_seg_size_forward",
+          "attribution": 0.097229,
+          "abs_attribution": 0.097229
+        },
+        {
+          "rank": 2,
+          "feature_name": "FIN Flag Count",
+          "attribution": 0.085597,
+          "abs_attribution": 0.085597
+        },
+        {
+          "rank": 3,
+          "feature_name": "Init_Win_bytes_forward",
+          "attribution": 0.085069,
+          "abs_attribution": 0.085069
+        },
+        {
+          "rank": 4,
+          "feature_name": "Fwd Packet Length Max",
+          "attribution": 0.070002,
+          "abs_attribution": 0.070002
+        },
+        {
+          "rank": 5,
+          "feature_name": "Fwd Packet Length Std",
+          "attribution": 0.069754,
+          "abs_attribution": 0.069754
+        },
+        {
+          "rank": 6,
+          "feature_name": "Destination Port",
+          "attribution": 0.052779,
+          "abs_attribution": 0.052779
+        },
+        {
+          "rank": 7,
+          "feature_name": "PSH Flag Count",
+          "attribution": 0.052425,
+          "abs_attribution": 0.052425
+        },
+        {
+          "rank": 8,
+          "feature_name": "SYN Flag Count",
+          "attribution": 0.050806,
+          "abs_attribution": 0.050806
+        },
+        {
+          "rank": 9,
+          "feature_name": "Bwd IAT Total",
+          "attribution": 0.037714,
+          "abs_attribution": 0.037714
+        },
+        {
+          "rank": 10,
+          "feature_name": "Packet Length Variance",
+          "attribution": 0.03659,
+          "abs_attribution": 0.03659
+        },
+        {
+          "rank": 11,
+          "feature_name": "Down/Up Ratio",
+          "attribution": 0.035258,
+          "abs_attribution": 0.035258
+        },
+        {
+          "rank": 12,
+          "feature_name": "Fwd Header Length",
+          "attribution": 0.033129,
+          "abs_attribution": 0.033129
+        },
+        {
+          "rank": 13,
+          "feature_name": "Fwd Packet Length Mean",
+          "attribution": 0.027767,
+          "abs_attribution": 0.027767
+        },
+        {
+          "rank": 14,
+          "feature_name": "Average Packet Size",
+          "attribution": 0.026218,
+          "abs_attribution": 0.026218
+        },
+        {
+          "rank": 15,
+          "feature_name": "Flow IAT Std",
+          "attribution": 0.025158,
+          "abs_attribution": 0.025158
+        },
+        {
+          "rank": 16,
+          "feature_name": "act_data_pkt_fwd",
+          "attribution": 0.025125,
+          "abs_attribution": 0.025125
+        },
+        {
+          "rank": 17,
+          "feature_name": "Subflow Bwd Packets",
+          "attribution": 0.023055,
+          "abs_attribution": 0.023055
+        },
+        {
+          "rank": 18,
+          "feature_name": "Fwd IAT Total",
+          "attribution": 0.022884,
+          "abs_attribution": 0.022884
+        },
+        {
+          "rank": 19,
+          "feature_name": "Flow Duration",
+          "attribution": 0.02236,
+          "abs_attribution": 0.02236
+        },
+        {
+          "rank": 20,
+          "feature_name": "Total Fwd Packets",
+          "attribution": 0.020452,
+          "abs_attribution": 0.020452
+        }
+      ],
+      "generated_at_utc": "2026-12-09T18:46:00.897991+00:00",
+      "execution_time_sec": 0.627,
+      "memory_usage": {
+        "method": "psutil.Process.memory_info().rss sampled via background timer and explicit per-chunk checkpoints",
+        "sampling_interval_sec": 0.25,
+        "initial_rss_mb": 489.08,
+        "peak_rss_mb": 506.7,
+        "final_rss_mb": 506.7,
+        "sample_count": 7,
+        "host_total_mb": 7985.69,
+        "host_available_at_start_mb": 991.19,
+        "host_available_at_end_mb": 978.67
+      }
+    },
+    {
+      "xai_run_id": "xai_rf_19e48c291c",
+      "model_run_id": "model_rf_f9973ef711",
+      "model_key": "rf",
+      "model_display_name": "Random Forest",
+      "target_column": "label_15",
+      "dataset_run_id": "run_1a7f44031798",
+      "split_run_id": "split_e6bb165ed962",
+      "sampling_mode": "class_capped_subset",
+      "explanation_scope": "bounded_test_sample_only",
+      "explained_instance_count": 5,
+      "background_sample_count": 60,
+      "mlp_background_sample_count": null,
+      "lime_num_samples": 500,
+      "input_feature_count": 77,
+      "retained_feature_count": 65,
+      "retained_feature_names": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Fwd IAT Min",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd IAT Min",
+        "Fwd PSH Flags",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Min Packet Length",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "URG Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Subflow Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Init_Win_bytes_forward",
+        "Init_Win_bytes_backward",
+        "act_data_pkt_fwd",
+        "min_seg_size_forward",
+        "Active Mean",
+        "Active Std",
+        "Active Max",
+        "Active Min",
+        "Idle Mean",
+        "Idle Std",
+        "Idle Max",
+        "Idle Min"
+      ],
+      "shap_method": {
+        "explainer_class": "shap.TreeExplainer",
+        "output_space": "probability",
+        "computational_limits": {
+          "scope": "bounded_test_sample",
+          "explained_instances": 5,
+          "background_samples_used_by_tree_path": "tree_path_dependent"
+        }
+      },
+      "additivity": {
+        "status": "passed",
+        "available": true,
+        "output_space": "probability",
+        "tolerance": 0.0001,
+        "instance_count": 5,
+        "max_abs_residual_predicted_class": 4.440892098500626e-16,
+        "mean_abs_residual_predicted_class": 2.220446049250313e-16,
+        "max_abs_residual_all_classes": 7.382983113757291e-15,
+        "per_instance_predicted_class_residuals": [
+          2.220446049250313e-16,
+          1.1102230246251565e-16,
+          1.1102230246251565e-16,
+          4.440892098500626e-16,
+          2.220446049250313e-16
+        ]
+      },
+      "jaccard_agreement": {
+        "mean_jaccard_at_5": 0.172222,
+        "min_jaccard_at_5": 0.0,
+        "max_jaccard_at_5": 0.25,
+        "mean_jaccard_at_10": 0.259897,
+        "min_jaccard_at_10": 0.111111,
+        "max_jaccard_at_10": 0.428571
+      },
+      "stability": {
+        "lime_multi_seed": {
+          "seeds": [
+            42,
+            143
+          ],
+          "mean_jaccard_at_5": 0.424603,
+          "mean_jaccard_at_10": 0.345367,
+          "mean_spearman_rho": 0.430533
+        },
+        "perturbation": {
+          "noise_scale_fraction_of_train_std": 0.01,
+          "prediction_match_count": 5,
+          "total_instances": 5,
+          "prediction_match_rate": 1.0,
+          "shap_mean_jaccard_at_5": 0.638095,
+          "shap_mean_jaccard_at_10": 0.620047,
+          "shap_mean_spearman_rho": 0.813444,
+          "lime_mean_jaccard_at_5": 0.293651,
+          "lime_mean_jaccard_at_10": 0.392987,
+          "lime_mean_spearman_rho": 0.383514
+        }
+      },
+      "per_class_summary": {
+        "BENIGN": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.111111,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 0.428571
+        },
+        "DoS Hulk": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.25,
+          "mean_shap_lime_jaccard_10": 0.428571,
+          "mean_lime_multi_seed_jaccard_5": 0.666667,
+          "mean_shap_perturbation_jaccard_5": 1.0
+        },
+        "DoS GoldenEye": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.25,
+          "mean_shap_lime_jaccard_10": 0.333333,
+          "mean_lime_multi_seed_jaccard_5": 0.25,
+          "mean_shap_perturbation_jaccard_5": 0.428571
+        },
+        "DoS slowloris": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.0,
+          "mean_shap_lime_jaccard_10": 0.176471,
+          "mean_lime_multi_seed_jaccard_5": 0.111111,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        },
+        "DoS Slowhttptest": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.25,
+          "mean_shap_lime_jaccard_10": 0.25,
+          "mean_lime_multi_seed_jaccard_5": 0.666667,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        }
+      },
+      "top_global_features": [
+        {
+          "rank": 1,
+          "feature_name": "Flow IAT Mean",
+          "attribution": 0.050933,
+          "abs_attribution": 0.050933
+        },
+        {
+          "rank": 2,
+          "feature_name": "Destination Port",
+          "attribution": 0.043475,
+          "abs_attribution": 0.043475
+        },
+        {
+          "rank": 3,
+          "feature_name": "Bwd Packets/s",
+          "attribution": 0.043247,
+          "abs_attribution": 0.043247
+        },
+        {
+          "rank": 4,
+          "feature_name": "Flow Packets/s",
+          "attribution": 0.04015,
+          "abs_attribution": 0.04015
+        },
+        {
+          "rank": 5,
+          "feature_name": "Init_Win_bytes_backward",
+          "attribution": 0.028849,
+          "abs_attribution": 0.028849
+        },
+        {
+          "rank": 6,
+          "feature_name": "Active Min",
+          "attribution": 0.028236,
+          "abs_attribution": 0.028236
+        },
+        {
+          "rank": 7,
+          "feature_name": "min_seg_size_forward",
+          "attribution": 0.028235,
+          "abs_attribution": 0.028235
+        },
+        {
+          "rank": 8,
+          "feature_name": "Bwd Packet Length Mean",
+          "attribution": 0.026387,
+          "abs_attribution": 0.026387
+        },
+        {
+          "rank": 9,
+          "feature_name": "Init_Win_bytes_forward",
+          "attribution": 0.026108,
+          "abs_attribution": 0.026108
+        },
+        {
+          "rank": 10,
+          "feature_name": "Packet Length Variance",
+          "attribution": 0.02548,
+          "abs_attribution": 0.02548
+        },
+        {
+          "rank": 11,
+          "feature_name": "Bwd Packet Length Max",
+          "attribution": 0.024896,
+          "abs_attribution": 0.024896
+        },
+        {
+          "rank": 12,
+          "feature_name": "Active Mean",
+          "attribution": 0.024663,
+          "abs_attribution": 0.024663
+        },
+        {
+          "rank": 13,
+          "feature_name": "Flow IAT Max",
+          "attribution": 0.024365,
+          "abs_attribution": 0.024365
+        },
+        {
+          "rank": 14,
+          "feature_name": "Bwd Packet Length Std",
+          "attribution": 0.022618,
+          "abs_attribution": 0.022618
+        },
+        {
+          "rank": 15,
+          "feature_name": "Avg Bwd Segment Size",
+          "attribution": 0.022069,
+          "abs_attribution": 0.022069
+        },
+        {
+          "rank": 16,
+          "feature_name": "Fwd IAT Std",
+          "attribution": 0.020775,
+          "abs_attribution": 0.020775
+        },
+        {
+          "rank": 17,
+          "feature_name": "Fwd IAT Mean",
+          "attribution": 0.020314,
+          "abs_attribution": 0.020314
+        },
+        {
+          "rank": 18,
+          "feature_name": "Packet Length Std",
+          "attribution": 0.017633,
+          "abs_attribution": 0.017633
+        },
+        {
+          "rank": 19,
+          "feature_name": "Bwd Header Length",
+          "attribution": 0.01716,
+          "abs_attribution": 0.01716
+        },
+        {
+          "rank": 20,
+          "feature_name": "Bwd Packet Length Min",
+          "attribution": 0.016619,
+          "abs_attribution": 0.016619
+        }
+      ],
+      "generated_at_utc": "2026-12-09T18:46:13.534249+00:00",
+      "execution_time_sec": 1.772,
+      "memory_usage": {
+        "method": "psutil.Process.memory_info().rss sampled via background timer and explicit per-chunk checkpoints",
+        "sampling_interval_sec": 0.25,
+        "initial_rss_mb": 486.99,
+        "peak_rss_mb": 531.05,
+        "final_rss_mb": 493.84,
+        "sample_count": 10,
+        "host_total_mb": 7985.69,
+        "host_available_at_start_mb": 983.2,
+        "host_available_at_end_mb": 975.84
+      }
+    },
+    {
+      "xai_run_id": "xai_xgboost_5b90ecfad4",
+      "model_run_id": "model_xgboost_a5c092177e",
+      "model_key": "xgboost",
+      "model_display_name": "XGBoost (hist)",
+      "target_column": "label_15",
+      "dataset_run_id": "run_1a7f44031798",
+      "split_run_id": "split_e6bb165ed962",
+      "sampling_mode": "class_capped_subset",
+      "explanation_scope": "bounded_test_sample_only",
+      "explained_instance_count": 5,
+      "background_sample_count": 60,
+      "mlp_background_sample_count": null,
+      "lime_num_samples": 500,
+      "input_feature_count": 77,
+      "retained_feature_count": 65,
+      "retained_feature_names": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Fwd IAT Min",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd IAT Min",
+        "Fwd PSH Flags",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Min Packet Length",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "URG Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Subflow Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Init_Win_bytes_forward",
+        "Init_Win_bytes_backward",
+        "act_data_pkt_fwd",
+        "min_seg_size_forward",
+        "Active Mean",
+        "Active Std",
+        "Active Max",
+        "Active Min",
+        "Idle Mean",
+        "Idle Std",
+        "Idle Max",
+        "Idle Min"
+      ],
+      "shap_method": {
+        "explainer_class": "shap.TreeExplainer",
+        "output_space": "raw_margin_log_odds",
+        "computational_limits": {
+          "scope": "bounded_test_sample",
+          "explained_instances": 5,
+          "background_samples_used_by_tree_path": "tree_path_dependent"
+        }
+      },
+      "additivity": {
+        "status": "passed",
+        "available": true,
+        "output_space": "raw_margin_log_odds",
+        "tolerance": 0.0001,
+        "instance_count": 5,
+        "max_abs_residual_predicted_class": 4.060842911712825e-06,
+        "mean_abs_residual_predicted_class": 2.049433533102274e-06,
+        "max_abs_residual_all_classes": 4.060842911712825e-06,
+        "per_instance_predicted_class_residuals": [
+          8.381903171539307e-07,
+          1.085922122001648e-06,
+          1.726264599710703e-06,
+          2.535947714932263e-06,
+          4.060842911712825e-06
+        ]
+      },
+      "jaccard_agreement": {
+        "mean_jaccard_at_5": 0.207936,
+        "min_jaccard_at_5": 0.0,
+        "max_jaccard_at_5": 0.428571,
+        "mean_jaccard_at_10": 0.192811,
+        "min_jaccard_at_10": 0.111111,
+        "max_jaccard_at_10": 0.25
+      },
+      "stability": {
+        "lime_multi_seed": {
+          "seeds": [
+            42,
+            143
+          ],
+          "mean_jaccard_at_5": 0.507937,
+          "mean_jaccard_at_10": 0.324359,
+          "mean_spearman_rho": 0.195332
+        },
+        "perturbation": {
+          "noise_scale_fraction_of_train_std": 0.01,
+          "prediction_match_count": 3,
+          "total_instances": 5,
+          "prediction_match_rate": 0.6,
+          "shap_mean_jaccard_at_5": 0.554762,
+          "shap_mean_jaccard_at_10": 0.576091,
+          "shap_mean_spearman_rho": 0.928634,
+          "lime_mean_jaccard_at_5": 0.452381,
+          "lime_mean_jaccard_at_10": 0.528471,
+          "lime_mean_spearman_rho": 0.555303
+        }
+      },
+      "per_class_summary": {
+        "BENIGN": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.176471,
+          "mean_lime_multi_seed_jaccard_5": 0.428571,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        },
+        "DoS Hulk": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.428571,
+          "mean_shap_lime_jaccard_10": 0.25,
+          "mean_lime_multi_seed_jaccard_5": 0.666667,
+          "mean_shap_perturbation_jaccard_5": 0.428571
+        },
+        "DoS GoldenEye": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.0,
+          "mean_shap_lime_jaccard_10": 0.111111,
+          "mean_lime_multi_seed_jaccard_5": 0.111111,
+          "mean_shap_perturbation_jaccard_5": 1.0
+        },
+        "DoS slowloris": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.25,
+          "mean_shap_lime_jaccard_10": 0.25,
+          "mean_lime_multi_seed_jaccard_5": 0.666667,
+          "mean_shap_perturbation_jaccard_5": 0.428571
+        },
+        "DoS Slowhttptest": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.25,
+          "mean_shap_lime_jaccard_10": 0.176471,
+          "mean_lime_multi_seed_jaccard_5": 0.666667,
+          "mean_shap_perturbation_jaccard_5": 0.25
+        }
+      },
+      "top_global_features": [
+        {
+          "rank": 1,
+          "feature_name": "Flow IAT Mean",
+          "attribution": 1.006117,
+          "abs_attribution": 1.006117
+        },
+        {
+          "rank": 2,
+          "feature_name": "Fwd IAT Min",
+          "attribution": 0.753975,
+          "abs_attribution": 0.753975
+        },
+        {
+          "rank": 3,
+          "feature_name": "Flow IAT Min",
+          "attribution": 0.741232,
+          "abs_attribution": 0.741232
+        },
+        {
+          "rank": 4,
+          "feature_name": "Init_Win_bytes_forward",
+          "attribution": 0.701467,
+          "abs_attribution": 0.701467
+        },
+        {
+          "rank": 5,
+          "feature_name": "Destination Port",
+          "attribution": 0.627486,
+          "abs_attribution": 0.627486
+        },
+        {
+          "rank": 6,
+          "feature_name": "Bwd IAT Min",
+          "attribution": 0.486616,
+          "abs_attribution": 0.486616
+        },
+        {
+          "rank": 7,
+          "feature_name": "Fwd IAT Std",
+          "attribution": 0.474835,
+          "abs_attribution": 0.474835
+        },
+        {
+          "rank": 8,
+          "feature_name": "Bwd Packet Length Mean",
+          "attribution": 0.379802,
+          "abs_attribution": 0.379802
+        },
+        {
+          "rank": 9,
+          "feature_name": "Init_Win_bytes_backward",
+          "attribution": 0.369164,
+          "abs_attribution": 0.369164
+        },
+        {
+          "rank": 10,
+          "feature_name": "Active Min",
+          "attribution": 0.362424,
+          "abs_attribution": 0.362424
+        },
+        {
+          "rank": 11,
+          "feature_name": "Fwd Packet Length Max",
+          "attribution": 0.355011,
+          "abs_attribution": 0.355011
+        },
+        {
+          "rank": 12,
+          "feature_name": "FIN Flag Count",
+          "attribution": 0.333211,
+          "abs_attribution": 0.333211
+        },
+        {
+          "rank": 13,
+          "feature_name": "Fwd Packet Length Std",
+          "attribution": 0.274045,
+          "abs_attribution": 0.274045
+        },
+        {
+          "rank": 14,
+          "feature_name": "Bwd Packets/s",
+          "attribution": 0.262675,
+          "abs_attribution": 0.262675
+        },
+        {
+          "rank": 15,
+          "feature_name": "Flow Packets/s",
+          "attribution": 0.25237,
+          "abs_attribution": 0.25237
+        },
+        {
+          "rank": 16,
+          "feature_name": "Fwd Header Length",
+          "attribution": 0.244563,
+          "abs_attribution": 0.244563
+        },
+        {
+          "rank": 17,
+          "feature_name": "Flow IAT Max",
+          "attribution": 0.196567,
+          "abs_attribution": 0.196567
+        },
+        {
+          "rank": 18,
+          "feature_name": "Bwd IAT Mean",
+          "attribution": 0.189348,
+          "abs_attribution": 0.189348
+        },
+        {
+          "rank": 19,
+          "feature_name": "Flow IAT Std",
+          "attribution": 0.185912,
+          "abs_attribution": 0.185912
+        },
+        {
+          "rank": 20,
+          "feature_name": "Max Packet Length",
+          "attribution": 0.168388,
+          "abs_attribution": 0.168388
+        }
+      ],
+      "generated_at_utc": "2026-12-09T18:46:14.988157+00:00",
+      "execution_time_sec": 1.072,
+      "memory_usage": {
+        "method": "psutil.Process.memory_info().rss sampled via background timer and explicit per-chunk checkpoints",
+        "sampling_interval_sec": 0.25,
+        "initial_rss_mb": 448.39,
+        "peak_rss_mb": 471.97,
+        "final_rss_mb": 469.03,
+        "sample_count": 8,
+        "host_total_mb": 7985.69,
+        "host_available_at_start_mb": 1017.08,
+        "host_available_at_end_mb": 998.39
+      }
+    },
+    {
+      "xai_run_id": "xai_mlp_e9ecee9020",
+      "model_run_id": "model_mlp_3f78dd52ba",
+      "model_key": "mlp",
+      "model_display_name": "Multi-Layer Perceptron (MLP)",
+      "target_column": "label_15",
+      "dataset_run_id": "run_1a7f44031798",
+      "split_run_id": "split_e6bb165ed962",
+      "sampling_mode": "class_capped_subset",
+      "explanation_scope": "bounded_test_sample_only",
+      "explained_instance_count": 5,
+      "background_sample_count": 60,
+      "mlp_background_sample_count": 15,
+      "lime_num_samples": 500,
+      "input_feature_count": 77,
+      "retained_feature_count": 65,
+      "retained_feature_names": [
+        "Destination Port",
+        "Flow Duration",
+        "Total Fwd Packets",
+        "Total Backward Packets",
+        "Total Length of Fwd Packets",
+        "Total Length of Bwd Packets",
+        "Fwd Packet Length Max",
+        "Fwd Packet Length Min",
+        "Fwd Packet Length Mean",
+        "Fwd Packet Length Std",
+        "Bwd Packet Length Max",
+        "Bwd Packet Length Min",
+        "Bwd Packet Length Mean",
+        "Bwd Packet Length Std",
+        "Flow Bytes/s",
+        "Flow Packets/s",
+        "Flow IAT Mean",
+        "Flow IAT Std",
+        "Flow IAT Max",
+        "Flow IAT Min",
+        "Fwd IAT Total",
+        "Fwd IAT Mean",
+        "Fwd IAT Std",
+        "Fwd IAT Max",
+        "Fwd IAT Min",
+        "Bwd IAT Total",
+        "Bwd IAT Mean",
+        "Bwd IAT Std",
+        "Bwd IAT Max",
+        "Bwd IAT Min",
+        "Fwd PSH Flags",
+        "Fwd Header Length",
+        "Bwd Header Length",
+        "Fwd Packets/s",
+        "Bwd Packets/s",
+        "Min Packet Length",
+        "Max Packet Length",
+        "Packet Length Mean",
+        "Packet Length Std",
+        "Packet Length Variance",
+        "FIN Flag Count",
+        "SYN Flag Count",
+        "PSH Flag Count",
+        "ACK Flag Count",
+        "URG Flag Count",
+        "Down/Up Ratio",
+        "Average Packet Size",
+        "Avg Fwd Segment Size",
+        "Avg Bwd Segment Size",
+        "Subflow Fwd Packets",
+        "Subflow Fwd Bytes",
+        "Subflow Bwd Packets",
+        "Subflow Bwd Bytes",
+        "Init_Win_bytes_forward",
+        "Init_Win_bytes_backward",
+        "act_data_pkt_fwd",
+        "min_seg_size_forward",
+        "Active Mean",
+        "Active Std",
+        "Active Max",
+        "Active Min",
+        "Idle Mean",
+        "Idle Std",
+        "Idle Max",
+        "Idle Min"
+      ],
+      "shap_method": {
+        "explainer_class": "shap.PermutationExplainer",
+        "output_space": "probability",
+        "justification": "TreeExplainer supports only tree ensembles; MLP uses model-agnostic PermutationExplainer over a bounded training background subset.",
+        "computational_limits": {
+          "scope": "bounded_test_sample_and_tiny_background",
+          "explained_instances": 5,
+          "background_samples": 15,
+          "max_evals_per_instance": 131
+        }
+      },
+      "additivity": {
+        "status": "unavailable",
+        "available": false,
+        "reason": "TreeSHAP additivity check applies only to supported TreeExplainer models (RF and XGBoost); MLP uses model-agnostic PermutationExplainer.",
+        "output_space": "probability (PermutationExplainer)"
+      },
+      "jaccard_agreement": {
+        "mean_jaccard_at_5": 0.072222,
+        "min_jaccard_at_5": 0.0,
+        "max_jaccard_at_5": 0.25,
+        "mean_jaccard_at_10": 0.078569,
+        "min_jaccard_at_10": 0.0,
+        "max_jaccard_at_10": 0.176471
+      },
+      "stability": {
+        "lime_multi_seed": {
+          "seeds": [
+            42,
+            143
+          ],
+          "mean_jaccard_at_5": 0.372222,
+          "mean_jaccard_at_10": 0.243231,
+          "mean_spearman_rho": 0.245061
+        },
+        "perturbation": {
+          "noise_scale_fraction_of_train_std": 0.01,
+          "prediction_match_count": 5,
+          "total_instances": 5,
+          "prediction_match_rate": 1.0,
+          "shap_mean_jaccard_at_5": 0.424603,
+          "shap_mean_jaccard_at_10": 0.333333,
+          "shap_mean_spearman_rho": 0.588305,
+          "lime_mean_jaccard_at_5": 0.34127,
+          "lime_mean_jaccard_at_10": 0.401099,
+          "lime_mean_spearman_rho": 0.51393
+        }
+      },
+      "per_class_summary": {
+        "BENIGN": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.0,
+          "mean_shap_lime_jaccard_10": 0.052632,
+          "mean_lime_multi_seed_jaccard_5": 1.0,
+          "mean_shap_perturbation_jaccard_5": 0.428571
+        },
+        "DoS Hulk": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.25,
+          "mean_shap_lime_jaccard_10": 0.176471,
+          "mean_lime_multi_seed_jaccard_5": 0.111111,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        },
+        "DoS GoldenEye": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.0,
+          "mean_shap_lime_jaccard_10": 0.0,
+          "mean_lime_multi_seed_jaccard_5": 0.25,
+          "mean_shap_perturbation_jaccard_5": 0.25
+        },
+        "DoS slowloris": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.0,
+          "mean_shap_lime_jaccard_10": 0.111111,
+          "mean_lime_multi_seed_jaccard_5": 0.25,
+          "mean_shap_perturbation_jaccard_5": 0.111111
+        },
+        "DoS Slowhttptest": {
+          "explained_count": 1,
+          "mean_shap_lime_jaccard_5": 0.111111,
+          "mean_shap_lime_jaccard_10": 0.052632,
+          "mean_lime_multi_seed_jaccard_5": 0.25,
+          "mean_shap_perturbation_jaccard_5": 0.666667
+        }
+      },
+      "top_global_features": [
+        {
+          "rank": 1,
+          "feature_name": "FIN Flag Count",
+          "attribution": 0.108799,
+          "abs_attribution": 0.108799
+        },
+        {
+          "rank": 2,
+          "feature_name": "min_seg_size_forward",
+          "attribution": 0.102428,
+          "abs_attribution": 0.102428
+        },
+        {
+          "rank": 3,
+          "feature_name": "Fwd Packet Length Max",
+          "attribution": 0.069736,
+          "abs_attribution": 0.069736
+        },
+        {
+          "rank": 4,
+          "feature_name": "Down/Up Ratio",
+          "attribution": 0.060582,
+          "abs_attribution": 0.060582
+        },
+        {
+          "rank": 5,
+          "feature_name": "PSH Flag Count",
+          "attribution": 0.058382,
+          "abs_attribution": 0.058382
+        },
+        {
+          "rank": 6,
+          "feature_name": "Bwd IAT Max",
+          "attribution": 0.057119,
+          "abs_attribution": 0.057119
+        },
+        {
+          "rank": 7,
+          "feature_name": "Active Mean",
+          "attribution": 0.046454,
+          "abs_attribution": 0.046454
+        },
+        {
+          "rank": 8,
+          "feature_name": "Fwd IAT Total",
+          "attribution": 0.044257,
+          "abs_attribution": 0.044257
+        },
+        {
+          "rank": 9,
+          "feature_name": "Fwd Packet Length Std",
+          "attribution": 0.04358,
+          "abs_attribution": 0.04358
+        },
+        {
+          "rank": 10,
+          "feature_name": "Flow IAT Mean",
+          "attribution": 0.040443,
+          "abs_attribution": 0.040443
+        },
+        {
+          "rank": 11,
+          "feature_name": "ACK Flag Count",
+          "attribution": 0.040114,
+          "abs_attribution": 0.040114
+        },
+        {
+          "rank": 12,
+          "feature_name": "Fwd IAT Max",
+          "attribution": 0.033546,
+          "abs_attribution": 0.033546
+        },
+        {
+          "rank": 13,
+          "feature_name": "Init_Win_bytes_forward",
+          "attribution": 0.032201,
+          "abs_attribution": 0.032201
+        },
+        {
+          "rank": 14,
+          "feature_name": "Active Min",
+          "attribution": 0.03009,
+          "abs_attribution": 0.03009
+        },
+        {
+          "rank": 15,
+          "feature_name": "Idle Mean",
+          "attribution": 0.029052,
+          "abs_attribution": 0.029052
+        },
+        {
+          "rank": 16,
+          "feature_name": "Average Packet Size",
+          "attribution": 0.028797,
+          "abs_attribution": 0.028797
+        },
+        {
+          "rank": 17,
+          "feature_name": "Subflow Fwd Packets",
+          "attribution": 0.027265,
+          "abs_attribution": 0.027265
+        },
+        {
+          "rank": 18,
+          "feature_name": "Bwd IAT Std",
+          "attribution": 0.026307,
+          "abs_attribution": 0.026307
+        },
+        {
+          "rank": 19,
+          "feature_name": "Max Packet Length",
+          "attribution": 0.025834,
+          "abs_attribution": 0.025834
+        },
+        {
+          "rank": 20,
+          "feature_name": "Fwd Header Length",
+          "attribution": 0.024443,
+          "abs_attribution": 0.024443
+        }
+      ],
+      "generated_at_utc": "2026-12-09T18:46:15.939913+00:00",
+      "execution_time_sec": 0.614,
+      "memory_usage": {
+        "method": "psutil.Process.memory_info().rss sampled via background timer and explicit per-chunk checkpoints",
+        "sampling_interval_sec": 0.25,
+        "initial_rss_mb": 447.02,
+        "peak_rss_mb": 470.41,
+        "final_rss_mb": 470.41,
+        "sample_count": 7,
+        "host_total_mb": 7985.69,
+        "host_available_at_start_mb": 1018.5,
+        "host_available_at_end_mb": 1009.14
+      }
+    }
+  ]
+}

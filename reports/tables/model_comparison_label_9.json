@@ -1,0 +1,133 @@
+{
+  "generated_at_utc": "2026-12-09T18:33:44.252938+00:00",
+  "target_column": "label_9",
+  "dataset_run_id": "run_1a7f44031798",
+  "split_run_id": "split_5d7b23b8726f",
+  "sampling_mode": "class_capped_subset",
+  "train_cap_per_class": 2000,
+  "test_cap_per_class": 500,
+  "train_row_count": 13355,
+  "test_row_count": 3338,
+  "class_distributions": {
+    "Benign": {
+      "full_train_rows": 1818477,
+      "sampled_train_rows": 2000,
+      "full_test_rows": 454620,
+      "sampled_test_rows": 500,
+      "train_capped": true,
+      "test_capped": true
+    },
+    "DoS": {
+      "full_train_rows": 202129,
+      "sampled_train_rows": 2000,
+      "full_test_rows": 50532,
+      "sampled_test_rows": 500,
+      "train_capped": true,
+      "test_capped": true
+    },
+    "DDoS": {
+      "full_train_rows": 102421,
+      "sampled_train_rows": 2000,
+      "full_test_rows": 25606,
+      "sampled_test_rows": 500,
+      "train_capped": true,
+      "test_capped": true
+    },
+    "PortScan": {
+      "full_train_rows": 127144,
+      "sampled_train_rows": 2000,
+      "full_test_rows": 31786,
+      "sampled_test_rows": 500,
+      "train_capped": true,
+      "test_capped": true
+    },
+    "Brute Force": {
+      "full_train_rows": 11068,
+      "sampled_train_rows": 2000,
+      "full_test_rows": 2767,
+      "sampled_test_rows": 500,
+      "train_capped": true,
+      "test_capped": true
+    },
+    "Bot": {
+      "full_train_rows": 1573,
+      "sampled_train_rows": 1573,
+      "full_test_rows": 393,
+      "sampled_test_rows": 393,
+      "train_capped": false,
+      "test_capped": false
+    },
+    "Web Attack": {
+      "full_train_rows": 1744,
+      "sampled_train_rows": 1744,
+      "full_test_rows": 436,
+      "sampled_test_rows": 436,
+      "train_capped": false,
+      "test_capped": false
+    },
+    "Infiltration": {
+      "full_train_rows": 29,
+      "sampled_train_rows": 29,
+      "full_test_rows": 7,
+      "sampled_test_rows": 7,
+      "train_capped": false,
+      "test_capped": false
+    },
+    "Heartbleed": {
+      "full_train_rows": 9,
+      "sampled_train_rows": 9,
+      "full_test_rows": 2,
+      "sampled_test_rows": 2,
+      "train_capped": false,
+      "test_capped": false
+    }
+  },
+  "methodology_note": "Class-capped subset experiment (NOT a full-dataset benchmark): sampled up to 2000 train rows/class and 500 test rows/class deterministically (seed=42) from verified 80:20 split split_5d7b23b8726f, preserving 100% of rare-class rows.",
+  "models": [
+    {
+      "model_key": "rf",
+      "model_display_name": "Random Forest",
+      "model_run_id": "model_rf_c1cc7ea09b",
+      "accuracy": 0.995506,
+      "macro_f1": 0.978172,
+      "weighted_f1": 0.995455,
+      "benign_far": 0.016,
+      "benign_false_alarms": 8,
+      "benign_support": 500,
+      "macro_one_vs_rest_fpr": 0.000581,
+      "fit_time_sec": 1.122,
+      "predict_time_sec": 0.051,
+      "peak_rss_mb": 432.05
+    },
+    {
+      "model_key": "xgboost",
+      "model_display_name": "XGBoost (hist)",
+      "model_run_id": "model_xgboost_7c17ed0f40",
+      "accuracy": 0.997603,
+      "macro_f1": 0.989726,
+      "weighted_f1": 0.997592,
+      "benign_far": 0.006,
+      "benign_false_alarms": 3,
+      "benign_support": 500,
+      "macro_one_vs_rest_fpr": 0.00031,
+      "fit_time_sec": 2.586,
+      "predict_time_sec": 0.022,
+      "peak_rss_mb": 440.09
+    },
+    {
+      "model_key": "mlp",
+      "model_display_name": "Multi-Layer Perceptron (MLP)",
+      "model_run_id": "model_mlp_8f41e6f666",
+      "accuracy": 0.970342,
+      "macro_f1": 0.921694,
+      "weighted_f1": 0.970135,
+      "benign_far": 0.072,
+      "benign_false_alarms": 36,
+      "benign_support": 500,
+      "macro_one_vs_rest_fpr": 0.003864,
+      "fit_time_sec": 3.294,
+      "predict_time_sec": 0.006,
+      "peak_rss_mb": 432.13
+    }
+  ]
+}

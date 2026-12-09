@@ -14,6 +14,10 @@ dependencies = [
     "pyarrow>=15.0",
     "pyyaml>=6.0",
     "psutil>=5.9",
+    "scikit-learn>=1.5",
+    "xgboost>=2.0",
+    "shap>=0.46",
+    "lime>=0.2.0.1",
 ]
 
 [project.optional-dependencies]
