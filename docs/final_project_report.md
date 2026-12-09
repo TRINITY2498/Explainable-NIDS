@@ -1,27 +1,27 @@
 # ML-Based Network Intrusion Detection with Explainable AI (Explainable-NIDS)
 
-**Technical Project Report**  
-**Workspace:** `E:\Explainable NIDS`  
-**Target Platform:** Windows 11, Python 3.12, 8 GB Physical RAM  
-**Project Status:** Phase 1 (Data Auditing, Cleaning & Validation) Complete; Dashboard Visual Prototype Complete; Milestones M2–M4 (Splitting, ML Training & XAI Evaluation) Planned  
+**Phase 1 Implementation & Progress Report**
+**Workspace:** `E:\Explainable NIDS`
+**Target Platform:** Windows 11, Python 3.12, 8 GB Physical RAM
+**Project Status:** Phase 1 (Data Auditing, Cleaning & Validation) Complete; Dashboard Visual Prototype Complete; Milestones M2–M4 (Leakage-Safe Splitting, ML Training & XAI Evaluation) Planned / Incomplete
 
 ---
 
 ## 1. Abstract
 
-Network Intrusion Detection Systems (NIDS) increasingly rely on machine learning classifiers to identify malicious flow patterns across high-volume traffic. However, benchmark datasets such as CICIDS2017 suffer from encoding anomalies, infinite/missing rate values, duplicate and conflicting-label flow records, extreme class imbalance, and severe data-leakage risks when preprocessing is applied carelessly. Furthermore, black-box accuracy metrics alone do not establish whether a model relies on meaningful network-flow semantics or spurious artifacts, nor whether different post-hoc explanation methods agree.
+Network Intrusion Detection Systems (NIDS) increasingly rely on machine learning classifiers to identify malicious flow patterns across high-volume traffic. However, benchmark datasets such as CICIDS2017 suffer from encoding anomalies, infinite/missing rate values, duplicate and conflicting-label flow records, extreme class imbalance, and severe data-leakage risks if preprocessing is applied prior to splitting. Furthermore, predictive accuracy alone does not establish whether a model relies on meaningful network-flow semantics or spurious artifacts, nor whether different post-hoc explanation methods agree.
 
-This project, **Explainable-NIDS**, establishes a leakage-safe, reproducible, research-driven offline NIDS pipeline centered on the canonical **CICIDS2017 (`MachineLearningCVE`)** release (`8` CSV files, `2,830,743` flow records). Under strict memory constraints (`7,985.69 MiB` physical RAM), **Milestone 1 (M1A–M1C)** has been fully implemented, tested (`29` automated `pytest` tests passing), and executed on the complete real dataset. Byte-level inspection resolved all `2,180` unmapped `Web Attack` records caused by literal UTF-8 `U+FFFD` (`0xEF 0xBF 0xBD`) encoding sequences, bringing unmapped labels to `0` without broad Unicode rewrites. The streaming cleaner exported all `2,830,743` records into `float32` Parquet feature tables (`77` candidate features, `0` overflows, `0` imputed values, `0` dropped rows) paired with separated lineage and metadata Parquet tables (`125.36 MiB` peak RSS). A standalone React + TypeScript **Research & XAI Inspection Dashboard** visual prototype has also been built. Downstream modeling (Random Forest, XGBoost, MLP) and Explainable AI evaluation (TreeSHAP, LIME, additivity verification, explanation stability, and Jaccard@k agreement) remain cleanly specified as **Milestones M2–M4** and are explicitly marked as pending—no ML metrics or XAI results are fabricated in this submission.
+This **Phase 1 implementation and progress report** documents **Explainable-NIDS**, a reproducible, research-driven offline NIDS foundation centered on the original **CICIDS2017 (`MachineLearningCVE`)** release (`8` CSV files, `2,830,743` flow records). Under strict memory constraints (`7,985.69 MiB` physical RAM), **Milestone 1 (M1A–M1C)** has been implemented, tested (`29` automated `pytest` tests passing), and executed on the complete real dataset as the reproducible auditing and cleaning foundation for a planned leakage-safe NIDS pipeline. Byte-level inspection resolved all `2,180` unmapped `Web Attack` records caused by literal UTF-8 `U+FFFD` (`0xEF 0xBF 0xBD`) encoding sequences, bringing unmapped labels to `0` without broad Unicode rewrites. The streaming cleaner exported all `2,830,743` records into `float32` Parquet feature tables (`77` candidate features, `0` dropped rows, `0` rows removed through deduplication; existing duplicate records were intentionally retained, `0` imputed values, `0` `float32` overflows, with single-precision rounding loss measured and documented up to `392.0` absolute / `5.960454e-08` relative) paired with separated lineage and metadata Parquet tables (`125.36 MiB` peak RSS). A standalone React + TypeScript **Research & XAI Inspection Dashboard** visual prototype has also been built. Downstream modeling (Random Forest, XGBoost, MLP) and Explainable AI evaluation (TreeSHAP, LIME, additivity verification, explanation stability, and Jaccard@k agreement) belong to **Milestones M2–M4**, which remain incomplete; therefore, a complete ML-based intrusion detector or explainability system has not yet been delivered, and no ML metrics or XAI results are reported or fabricated.
 
 ---
 
 ## 2. Introduction
 
-Modern enterprise and institutional networks face diverse intrusion vectors—including Denial-of-Service (DoS/DDoS), credential brute-forcing, port scanning, web exploitation, botnets, and rare post-exploitation or cryptographic vulnerabilities. Classical signature-based intrusion detection fails against novel variants or slight payload obfuscation, motivating statistical and machine learning models trained on bidirectional flow summaries (packet counts, inter-arrival times, header lengths, TCP flag counts, and window sizes).
+Modern enterprise and institutional networks face diverse intrusion vectors—including Denial-of-Service (DoS/DDoS), credential brute-forcing, port scanning, web exploitation, botnets, and rare post-exploitation or cryptographic vulnerabilities. Classical signature-based intrusion detection may fail to detect previously unseen or sufficiently obfuscated attacks, motivating statistical and machine learning models trained on bidirectional flow summaries (packet counts, inter-arrival times, header lengths, TCP flag counts, and window sizes).
 
-Despite widespread academic use of **CICIDS2017**, many published NIDS pipelines suffer from two foundational flaws:
-1. **Methodological Leakage and Silent Data Corruption:** Global scaling/imputation prior to splitting, unverified duplicate column dropping, silent dropping of rare classes or `±inf` records, and lack of provenance checks inflate reported metrics and compromise scientific validity.
-2. **Opaque and Unverified Explanations:** Applying SHAP or LIME without checking output-space additivity, multi-seed stability, or inter-explainer consensus leaves practitioners unable to trust feature attributions.
+Evaluating **CICIDS2017** NIDS pipelines presents two central methodological risks highlighted in dataset auditing and explainability research:
+1. **Methodological Leakage and Silent Data Corruption Risk:** Performing global scaling or imputation prior to train/test splitting, dropping duplicate columns (such as `Fwd Header Length`) without checking element-wise equivalence, silently discarding rare classes or `±inf` records, or omitting provenance checks can inflate evaluation scores and compromise scientific validity.
+2. **Unverified Post-Hoc Explanations Risk:** Applying SHAP or LIME without checking output-space additivity, multi-seed repeatability, or inter-explainer consensus makes it difficult to assess whether feature attributions are trustworthy.
 
 **Explainable-NIDS** addresses both gaps through an incremental, test-verified engineering architecture built specifically for an offline cybersecurity research workflow on resource-constrained hardware (`8 GB` RAM). This project is strictly independent from *SentinelSOC* and excludes IoT/edge telemetry, LLMs, PostgreSQL, real-time capture, and automated incident-response orchestration.
 
@@ -30,7 +30,7 @@ Despite widespread academic use of **CICIDS2017**, many published NIDS pipelines
 ## 3. Problem Statement
 
 Given the canonical `CICIDS2017_MachineLearningCVE` network flow dataset (`2,830,743` records across `8` capture files and `15` original classes with extreme class imbalance down to `11` samples for `Heartbleed`):
-1. How can the full dataset be audited, verified, and converted into a memory-safe ML representation on an `8 GB` Windows 11 laptop without data loss, silent label drops, `float32` overflow, or preprocessing leakage?
+1. How can the full dataset be audited, verified, and converted into a memory-safe ML representation on an `8 GB` Windows 11 laptop without row loss or silent label drops, while quantifying floating-point precision loss, verifying the absence of float32 overflow, and reserving leakage-safe train/test preprocessing for M2?
 2. How do tree-based ensembles (**Random Forest**, **XGBoost**) and neural networks (**MLP**) compare across both the **15-class** and **9-family** formulations using Accuracy, Macro F1, Weighted F1, and False Alarm Rate (FAR)? *(Planned M2–M3)*
 3. How faithful, stable, and mutually consistent are **TreeSHAP** and **LIME** local feature attributions across attack families when verified via SHAP additivity residuals, perturbation/seed stability, and **Jaccard@k** similarity? *(Planned M4)*
 
@@ -39,7 +39,7 @@ Given the canonical `CICIDS2017_MachineLearningCVE` network flow dataset (`2,830
 ## 4. Motivation
 
 - **Scientific Integrity Over Inflated Benchmarks:** CICIDS2017 contains over `308,381` excess duplicate records and `698` conflicting-label feature groups (`7,020` rows). Auditing and documenting these properties openly—rather than silently deleting rows or leaking test statistics—is essential for credible final-year research.
-- **Rare-Class Visibility:** High overall accuracy (`>99%`) is easy to achieve on imbalanced flow data dominated by `BENIGN` traffic (`80.30%`), while completely missing `Heartbleed` (`11` rows), `Web Attack - Sql Injection` (`21` rows), and `Infiltration` (`36` rows). Evaluating Macro F1 alongside Weighted F1 and Benign FAR exposes rare-class behavior.
+- **Rare-Class Visibility:** On highly imbalanced flow datasets dominated by `BENIGN` traffic (`80.30%`), high overall accuracy or weighted F1 can coexist with poor minority-class detection on rare categories such as `Heartbleed` (`11` rows), `Web Attack - Sql Injection` (`21` rows), and `Infiltration` (`36` rows). Reporting Macro F1 and class-wise recall alongside Weighted F1 and Benign FAR is therefore essential to prevent majority classes from masking rare-attack misses.
 - **Trustworthy Explainability:** If SHAP and LIME disagree wildly on top contributing flow features, or if LIME rankings fluctuate across random seeds, explanations cannot support security analysis. Quantifying additivity, stability, and SHAP–LIME agreement turns XAI from a qualitative screenshot into a measurable engineering criterion.
 
 ---
@@ -57,14 +57,16 @@ Given the canonical `CICIDS2017_MachineLearningCVE` network flow dataset (`2,830
 
 ## 6. Literature Survey & Research Gap
 
-Benchmark literature on CICIDS2017 (Sharafaldin et al., 2018) has extensively explored ensemble trees (Random Forest, XGBoost) and deep/feedforward networks (MLP) for flow classification. However, critical methodological analyses (e.g., Engelen et al., 2021; Liu et al., 2022) and XAI evaluations highlight persistent gaps:
+Benchmark literature on CICIDS2017 (Sharafaldin et al., 2018) introduced flow-based intrusion traffic across multiple attack families and prompted widespread use of ensemble trees (Random Forest, XGBoost) and neural networks (MLP). Subsequent dataset troubleshooting by Engelen et al. (2021) documented substantial flow-construction, feature-extraction, and labeling flaws in the original CICIDS2017 generation pipeline. On the explainability side, Aggul (2026) evaluated four classifiers in its predictive comparison on CIC-IDS2017 while focusing its detailed local SHAP–LIME explanation analysis (agreement, repeatability across runs, and feature-replacement diagnostics) on Transformer checkpoints.
 
-1. **Preprocessing Leakage & Undocumented Cleaning:** Many papers normalize the entire dataset prior to `train_test_split`, silently discard `Infinity`/`NaN` rows (`Flow Bytes/s`, `Flow Packets/s`), or drop the duplicate `Fwd Header Length` column without verifying element-wise equivalence.
-2. **Silent Label Failures on `Web Attack` Encodings:** Raw `MachineLearningCVE` CSV exports contain `U+FFFD` (`0xEF 0xBF 0xBD`) bytes in `Web Attack` labels (`2,180` rows), which naive parsers or scripts either misclassify or silently drop.
-3. **Conflation of Duplicate Semantics:** Prior studies rarely distinguish exact raw-record duplicates from feature-vector duplicates or conflicting-label feature groups (identical flow vectors assigned different class labels across captures).
-4. **Unverified Post-Hoc XAI:** SHAP (Lundberg & Lee, 2017) and LIME (Ribeiro et al., 2016) are frequently presented via single anecdotal plots without validating TreeSHAP additivity residuals, LIME seed/perturbation stability, or quantitative top-$k$ Jaccard agreement between SHAP and LIME.
+Building on these foundations, four specific engineering and methodological risks motivate the design of **Explainable-NIDS**:
 
-**Explainable-NIDS** directly bridges gaps 1–3 in its implemented M1 foundation and defines rigorous verification criteria to address gap 4 in M2–M4.
+1. **Preprocessing Leakage & Undocumented Cleaning Risk:** Fitting imputers, scalers, or constant-feature selectors across the full dataset before `train_test_split`, silently discarding `Infinity`/`NaN` rows (`Flow Bytes/s`, `Flow Packets/s`), or arbitrarily dropping the duplicate `Fwd Header Length` column without verifying element-wise equivalence introduces leakage or undocumented data modification.
+2. **Silent Label Failures on `Web Attack` Encodings:** Raw `MachineLearningCVE` CSV exports contain `U+FFFD` (`0xEF 0xBF 0xBD`) bytes in `Web Attack` labels (`2,180` rows), which naive parsers or scripts risk misclassifying or silently dropping unless audited at byte level.
+3. **Conflation of Duplicate Semantics:** Standard CSV deduplication often conflates exact raw-record duplicates with candidate model feature-vector duplicates and conflicting-label feature groups (identical flow vectors assigned different class labels across captures).
+4. **Extending Local XAI Diagnostics Across RF, XGBoost, and MLP:** Building on the Transformer-focused local SHAP–LIME reliability study of Aggul (2026), **Explainable-NIDS** plans in Milestones M2–M4 to extend systematic SHAP–LIME `Jaccard@k` agreement, TreeSHAP output-space additivity checks, and multi-seed/perturbation stability across **Random Forest**, **XGBoost**, and **MLP** under strictly verified leakage-free 15-class and 9-family preprocessing.
+
+**Explainable-NIDS** directly resolves risks 1–3 in its implemented M1 foundation and establishes explicit verification gates for objective 4 in M2–M4.
 
 ---
 
@@ -115,7 +117,7 @@ The system follows a strictly decoupled modular research architecture under `E:\
 
 ## 8. Dataset Description
 
-The project uses exclusively the canonical **CICIDS2017 `MachineLearningCVE`** CSV release (`allow_mixed_releases: false`), comprising `8` per-session CSV files (`853.66 MiB` total on disk, `2,830,743` total flow rows, `79` raw columns per file):
+The project uses exclusively the original **CICIDS2017 `MachineLearningCVE`** CSV release (Sharafaldin et al., 2018; `allow_mixed_releases: false`), **not** the later improved/regenerated CICIDS2017 dataset published by Engelen et al. (2021). Retaining the original `MachineLearningCVE` release ensures direct benchmark reproducibility against widely published CICIDS2017 baselines and maintains single-release provenance without claiming it is the latest corrected release. The dataset comprises `8` per-session CSV files (approximately `843.67 MiB` / `884,645,759` bytes total on disk, `2,830,743` total flow rows, `79` raw columns per file):
 
 | File ID | Filename | Size (Bytes) | Raw Rows | Raw Cols | Encoding |
 | :---: | :--- | ---: | ---: | :---: | :--- |
@@ -135,7 +137,7 @@ Note that `MachineLearningCVE` exports omit capture-level identifiers (`Flow ID`
 
 ## 9. Dataset Label Taxonomy
 
-To evaluate both fine-grained classification and family-level generalization without erasing ultra-rare attacks, all records preserve both `label_15` and `label_9` alongside verbatim `raw_label`:
+To evaluate both fine-grained classification and **9-family classification** without erasing ultra-rare attacks, all records preserve both `label_15` and `label_9` alongside verbatim `raw_label`:
 
 | # | Canonical 15-Class (`label_15`) | 9-Family (`label_9`) | Verified Raw Count | Share (%) |
 | :-: | :--- | :--- | ---: | ---: |
@@ -169,8 +171,8 @@ Only these three exact entries were added to `observed_raw_aliases` in `configs/
 ## 10. Proposed Methodology
 
 1. **Stage 1 — Streaming Audit & Cleaning (Implemented: M1B–M1C):** Chunked ingestion (`5,000` rows/chunk), `±inf -> NaN` normalization without imputation, `Fwd Header Length` equivalence check, `float32` bounds/precision validation, and disjoint schema Parquet export.
-2. **Stage 2 — Leakage-Safe Splitting & Preprocessing (Planned: M2):** Deterministic stratified `80:20` split producing saved train/test row indices for both `15_class` and `9_family` tasks; train-only `SimpleImputer` (median), train-only `StandardScaler`/`RobustScaler` (for MLP), train-only removal of the `8` zero-variance constant features, and exported `feature_schema.json`.
-3. **Stage 3 — Model Benchmarking (Planned: M3):** Train **Random Forest**, **XGBoost (`tree_method="hist"`)**, and **MLP (`float32` mini-batch)** using train-fold stratified cross-validation only, evaluating once on the held-out `20%` test set using Accuracy, Macro F1, Weighted F1, per-class F1, and Benign False Alarm Rate ($\text{FAR} = \frac{\text{FP}}{\text{FP} + \text{TN}}$).
+2. **Stage 2 — Leakage-Safe Splitting & Preprocessing (Planned: M2):** Deterministic stratified `80:20` split producing saved train/test row indices for both `15_class` and `9_family` tasks. During cross-validation inside the training split, all imputers (`SimpleImputer`), scalers (`StandardScaler`/`RobustScaler` for MLP), and constant/variance-based feature-selection transformations (`8` zero-variance candidates) must be fitted strictly within each training fold and then applied to that fold's validation data, keeping the held-out `20%` test set completely untouched until final evaluation. Exported `feature_schema.json` enforces live/test schema parity.
+3. **Stage 3 — Model Benchmarking (Planned: M3):** Train **Random Forest**, **XGBoost (`tree_method="hist"`)**, and **MLP (`float32` mini-batch)** using train-fold stratified cross-validation only, evaluating once on the held-out `20%` test set using Accuracy, Macro F1, Weighted F1, per-class F1, and False Alarm Rate (FAR) evaluated as false-positive rate ($\text{FPR} = \frac{\text{FP}}{\text{FP} + \text{TN}}$)—specifically reporting the **Benign false-alarm rate** for binary Benign-versus-Attack evaluation and **per-class one-vs-rest FPR** for multiclass evaluation.
 4. **Stage 4 — Explainable AI & Verification (Planned: M4):**
    - Compute global and local **TreeSHAP** explanations for RF and XGBoost, and a separately justified explainer for MLP.
    - Verify **SHAP additivity** ($\max |\phi_0 + \sum_j \phi_j(x) - f(x)| < \epsilon$) in the matching output space (margin/log-odds or probability).
@@ -202,14 +204,16 @@ The M1C streaming cleaner enforces:
 
 ## 13. Actual CICIDS2017 Audit Results
 
-Measured across all `8` real CSV files (`chunk_size = 5,000`, post-alias audit [data_audit_report.md](file:///E:/Explainable%20NIDS/reports/tables/data_audit_report.md)):
+Measured across all `8` real CSV files (`chunk_size = 5,000`, post-alias audit [data_audit_report.md](../reports/tables/data_audit_report.md)):
 
 - **Total Audited Rows:** `2,830,743` (`0` unmapped records; pre-alias baseline preserved in `data_audit_report.pre_alias.{json,md}` with `2,180` unmapped records)
 - **`Fwd Header Length` Discrepancy:** `False` (`0` mismatches between positions `34` and `55` across all `2,830,743` rows)
-- **Duplicate & Conflicting-Label Findings (`0` hash collisions detected across `403,550` raw / `404,558` feature verified candidate rows):**
-  - *Exact Raw-Record Duplicates (Global):* **`95,169` groups**, **`308,381` excess rows**, `403,550` total rows in groups (`within_chunk`: `26,870` groups / `94,027` excess; `within_file_sum`: `81,077` groups / `256,479` excess; `cross_file`: `33,563` groups / `51,902` additional excess / `139,843` rows).
+- **Duplicate & Conflicting-Label Findings (`0` hash collisions detected):**
+  - *Scope-Overlap Rule:* `within_chunk`, `within_file_sum`, and `cross_file` are **overlapping diagnostic scopes** (e.g., `within_chunk` is a subset of `within_file_sum`, and a duplicate or conflicting feature vector appearing $\ge 2$ times inside one file and also in another file is counted in both `within_file_sum` and `cross_file`). Their group counts must **not** be summed as independent global totals; all `global` figures are computed directly over verified global equivalence classes.
+  - *Candidate-Row Verification Reconciliation:* Phase 1 selected `403,550` raw-record candidate rows (`raw_candidate_rows_verified`) and `404,558` model-feature candidate rows (`feature_candidate_rows_verified`) whose 128-bit hash occurred $\ge 2$ times globally. With `0` hash collisions detected, all `403,550` raw candidates belong to the `95,169` exact raw-record duplicate groups. The `404,558` feature candidates equal the `403,550` rows in matching-label duplicate groups plus `1,008` additional rows that appeared once under a given label while sharing identical model features with differently labeled rows in the `698` conflicting-label feature groups (`7,020` total rows in conflicting groups, of which `6,012` also repeated with a matching label and `1,008` did not).
+  - *Exact Raw-Record Duplicates (Global):* **`95,169` groups**, **`308,381` excess rows**, `403,550` total rows in groups (`within_chunk`: `26,870` groups / `94,027` excess; `within_file_sum`: `81,077` groups / `256,479` excess; `cross_file`: `33,563` groups / `51,902` additional excess / `139,843` rows — overlapping diagnostic scopes).
   - *Model Feature-Vector Duplicates — Matching Label (Global):* **`95,169` groups**, **`308,381` excess rows**, `403,550` total rows in groups.
-  - *Conflicting-Label Feature Groups (Global):* **`698` groups** spanning **`7,020` rows** (`within_chunk`: `1` group / `2` rows; `within_file_sum`: `48` groups / `1,091` rows; `cross_file`: `664` groups / `6,566` rows). Notably, one identical feature vector appeared `3,362` times across three capture files labeled both `BENIGN` and `DoS Hulk`.
+  - *Conflicting-Label Feature Groups (Global):* **`698` groups** spanning **`7,020` rows** (`within_chunk`: `1` group / `2` rows; `within_file_sum`: `48` groups / `1,091` rows; `cross_file`: `664` groups / `6,566` rows — overlapping diagnostic scopes, not summed for the global `698` total). Notably, one identical feature vector appeared `3,362` times across three capture files labeled both `BENIGN` and `DoS Hulk`.
 - **Missing, Infinite, Negative & Constant Observations (No Imputation / No Removal):**
   - `±inf` columns (`2`): `Flow Bytes/s`, `Flow Packets/s`
   - Original `NaN` before inf (`1`): `Flow Bytes/s`
@@ -221,7 +225,7 @@ Measured across all `8` real CSV files (`chunk_size = 5,000`, post-alias audit [
 
 ## 14. Actual Cleaning & Parquet Validation Results
 
-Measured on active validated run **`run_1a7f44031798`** ([cleaning_summary.md](file:///E:/Explainable%20NIDS/reports/tables/cleaning_summary.md), manifest SHA-256 `02da53fff79df76a47e9556a9996a855bc8c39e2512dce7b6cda7db9c40b3445`):
+Measured on active validated run **`run_1a7f44031798`** ([cleaning_summary.md](../reports/tables/cleaning_summary.md), manifest SHA-256 `02da53fff79df76a47e9556a9996a855bc8c39e2512dce7b6cda7db9c40b3445`):
 
 - **Row Preservation Parity:** Raw `2,830,743` = Feature Parquet `2,830,743` = Metadata Parquet `2,830,743` (`0` dropped, `0` deduplicated, `0` imputed).
 - **Schema Separation:** `77` `float32` predictive features (`model_feature_columns`), `2` targets (`label_15`, `label_9`), `2` metadata columns (`source_filename`, `raw_label`), `2` lineage keys (`source_file_id`, `source_row_number`). Row-for-row lineage equality verified across all `8` feature/metadata Parquet pairs.
@@ -267,7 +271,7 @@ A dark-themed React + Vite + TypeScript frontend prototype (`dashboard/`, commit
 
 1. **Pending ML Training & XAI Evaluation (M2–M4):** Random Forest, XGBoost, MLP classifiers, and SHAP/LIME explainability pipelines have not been executed yet; no detection accuracy, F1, FAR, or Jaccard agreement metrics exist at this stage.
 2. **Unresolved Conflicting-Label Feature Groups (`698` groups / `7,020` rows):** Auditing revealed `698` distinct feature vectors carrying multiple conflicting labels (including a `3,362`-row group labeled both `BENIGN` and `DoS Hulk`). Because `MachineLearningCVE` omits `Flow ID`, timestamps, and IPs, resolving these ground-truth collisions requires careful domain policy in M2 rather than silent deletion.
-3. **High Duplicate Rate (`308,381` excess rows) & Random-Split Leakage Risk:** Approximately `10.89%` of rows (`308,381 / 2,830,743` excess rows across `95,169` duplicate groups) are exact duplicates. Under a standard row-level stratified `80:20` split, duplicate or temporally adjacent flows from the same attack burst can appear in both train and test folds, potentially inflating evaluation metrics unless explicitly ablated.
+3. **High Duplicate Rate & Random-Split Leakage Risk:** Auditing identified `95,169` exact raw-record duplicate groups containing **`403,550` total rows** (approximately `14.26%` of the `2,830,743`-row dataset), of which **`308,381` are excess duplicate rows** beyond one representative per group (approximately `10.89%` of the full dataset). Under a standard row-level stratified `80:20` split, duplicate or temporally adjacent flows from the same attack burst can appear in both train and test folds, potentially inflating evaluation metrics unless explicitly ablated.
 4. **Extreme Class Imbalance:** Rare classes (`Heartbleed`: `11`, `Web Attack - Sql Injection`: `21`, `Infiltration`: `36`) contain very few samples in an `80:20` split (`2`–`7` test instances), creating high variance in per-class F1.
 5. **Single-Precision `float32` Rounding:** Casting to `float32` keeps peak RAM minimal (`125.36 MiB`) with `0` overflows and `<= 5.96e-08` relative error, but produces up to `392.0` absolute rounding difference on extreme `Fwd Header Length` outlier values.
 6. **Offline Prototype Scope Only:** No real-time packet capture, live flow extraction, or backend dashboard API connection exists.
@@ -286,10 +290,11 @@ Within the strictly frozen offline NIDS & XAI research scope:
 
 ## 19. References
 
-1. Sharafaldin, I., Lashkari, A. H., & Ghorbani, A. A. (2018). *Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization.* Proceedings of the 4th International Conference on Information Systems Security and Privacy (ICISSP), pp. 108–116. (CICIDS2017 dataset).
-2. Engelen, G., Rimmer, V., & Joosen, W. (2021). *Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study.* IEEE Security and Privacy Workshops (SPW), pp. 7–12.
-3. Lundberg, S. M., & Lee, S.-I. (2017). *A Unified Approach to Interpreting Model Predictions.* Advances in Neural Information Processing Systems (NeurIPS 30), pp. 4765–4774. (SHAP).
-4. Lundberg, S. M., Erion, G., Chen, H., et al. (2020). *From local explanations to global understanding with explainable AI for trees.* Nature Machine Intelligence, 2(1), 56–67. (TreeSHAP).
-5. Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). *"Why Should I Trust You?": Explaining the Predictions of Any Classifier.* Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 1135–1144. (LIME).
-6. Breiman, L. (2001). *Random Forests.* Machine Learning, 45(1), 5–32.
-7. Chen, T., & Guestrin, C. (2016). *XGBoost: A Scalable Tree Boosting System.* Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 785–794.
+1. Sharafaldin, I., Lashkari, A. H., & Ghorbani, A. A. (2018). *Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization.* Proceedings of the 4th International Conference on Information Systems Security and Privacy (ICISSP), pp. 108–116. https://doi.org/10.5220/0006639801080116
+2. Engelen, G., Rimmer, V., & Joosen, W. (2021). *Troubleshooting an Intrusion Detection Dataset: the CICIDS2017 Case Study.* IEEE Security and Privacy Workshops (SPW), pp. 7–12. https://doi.org/10.1109/SPW53761.2021.00009
+3. Aggul, B. (2026). *Reliability diagnostics for post-hoc explanations in network intrusion detection: a SHAP–LIME agreement study.* Frontiers in Big Data, 9:1934235. https://doi.org/10.3389/fdata.2026.1934235
+4. Lundberg, S. M., & Lee, S.-I. (2017). *A Unified Approach to Interpreting Model Predictions.* Advances in Neural Information Processing Systems (NeurIPS 30), pp. 4765–4774. (SHAP).
+5. Lundberg, S. M., Erion, G., Chen, H., et al. (2020). *From local explanations to global understanding with explainable AI for trees.* Nature Machine Intelligence, 2(1), 56–67. (TreeSHAP).
+6. Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). *"Why Should I Trust You?": Explaining the Predictions of Any Classifier.* Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 1135–1144. (LIME).
+7. Breiman, L. (2001). *Random Forests.* Machine Learning, 45(1), 5–32.
+8. Chen, T., & Guestrin, C. (2016). *XGBoost: A Scalable Tree Boosting System.* Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining, pp. 785–794.
