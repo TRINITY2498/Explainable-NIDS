@@ -30,5 +30,9 @@ CICIDS2017 exhibits severe class imbalance and fine-grained attack subtypes with
 ## 3. Rare-Class & Raw-Label Policies
 
 - **No silent deletion of rare classes:** Ultra-rare classes (`Heartbleed`, `Infiltration`, `Web Attack - Sql Injection`) must be inspected, quantified, and explicitly reported in both 15-class and 9-family analyses.
-- **No blind alias guessing:** CICIDS2017 CSV exports frequently contain character-encoding quirks in `Web Attack` labels (such as Windows-1252 or replacement characters around the dash). `configs/label_mapping.yaml` intentionally keeps `observed_raw_aliases` empty in M1A; exact raw strings observed in `data/raw/` will be audited in M1B before finalizing any alias mappings.
+- **Verified raw Web Attack aliases (exact byte evidence):** Byte-level inspection of `data/raw/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv` and `reports/tables/data_audit_report.pre_alias.json` established that all `2,180` unmapped rows contain the literal UTF-8 byte sequence `0xEF 0xBF 0xBD` (`U+FFFD`) between `Web Attack ` and the subtype:
+  - `b'Web Attack \xef\xbf\xbd Brute Force'` (`1,507` rows) → `Web Attack - Brute Force` (`Web Attack` family)
+  - `b'Web Attack \xef\xbf\xbd Sql Injection'` (`21` rows) → `Web Attack - Sql Injection` (`Web Attack` family)
+  - `b'Web Attack \xef\xbf\xbd XSS'` (`652` rows) → `Web Attack - XSS` (`Web Attack` family)
+  Only these three exact string entries are registered in `observed_raw_aliases` inside `configs/label_mapping.yaml`; broad Unicode replacement or substring matching is prohibited, and `raw_label` is preserved verbatim in cleaned metadata.
 - **Zero unmapped drops:** Any raw label not matched by canonical names or verified `observed_raw_aliases` must raise/report an explicit audit failure rather than being silently dropped or coerced.

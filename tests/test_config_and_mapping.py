@@ -33,10 +33,14 @@ def test_label_mapping_has_15_classes_and_9_families() -> None:
     assert cfg.unmapped_policy == "raise_and_report"
     assert len(cfg.canonical_15_labels) == 15
     assert len(cfg.family_9_labels) == 9
-    assert cfg.observed_raw_aliases == {}
+    assert cfg.observed_raw_aliases == {
+        "Web Attack \ufffd Brute Force": "Web Attack - Brute Force",
+        "Web Attack \ufffd Sql Injection": "Web Attack - Sql Injection",
+        "Web Attack \ufffd XSS": "Web Attack - XSS",
+    }
 
 
-def test_label_mapping_resolves_canonical_and_rejects_unmapped() -> None:
+def test_label_mapping_resolves_canonical_verified_aliases_and_rejects_unmapped() -> None:
     cfg = load_label_mapping_config()
 
     assert cfg.map_raw_label("BENIGN") == ("BENIGN", "Benign")
@@ -47,8 +51,29 @@ def test_label_mapping_resolves_canonical_and_rejects_unmapped() -> None:
         "Web Attack",
     )
 
-    with pytest.raises(KeyError, match="Unmapped raw label"):
-        cfg.map_raw_label("Unknown_Attack_Type")
+    # Exact U+FFFD Web Attack aliases observed in raw CICIDS2017 CSV
+    assert cfg.map_raw_label("Web Attack \ufffd Brute Force") == (
+        "Web Attack - Brute Force",
+        "Web Attack",
+    )
+    assert cfg.map_raw_label("Web Attack \ufffd Sql Injection") == (
+        "Web Attack - Sql Injection",
+        "Web Attack",
+    )
+    assert cfg.map_raw_label("Web Attack \ufffd XSS") == (
+        "Web Attack - XSS",
+        "Web Attack",
+    )
+
+    # Unrelated or altered strings must still be rejected (no broad Unicode/substring matching)
+    for bad_label in (
+        "Unknown_Attack_Type",
+        "Web Attack ? Brute Force",
+        "Web Attack -- XSS",
+        "Web Attack \ufffd Unknown",
+    ):
+        with pytest.raises(KeyError, match="Unmapped raw label"):
+            cfg.map_raw_label(bad_label)
 
 
 def test_label_mapping_rejects_invalid_alias_target(tmp_path: Path) -> None:

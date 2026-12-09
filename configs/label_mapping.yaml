@@ -24,6 +24,10 @@ canonical_15_to_9_family:
   Infiltration: "Infiltration"
   Heartbleed: "Heartbleed"
 
-# Populated ONLY after inspecting actual raw labels in the selected canonical CSV release (M1B).
-# Never guess or silently rewrite unknown raw labels.
-observed_raw_aliases: {}
+# Populated ONLY with exact raw strings verified in Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv.
+# Exact raw UTF-8 byte sequences contain 0xEF 0xBF 0xBD (Unicode U+FFFD).
+# No broad Unicode replacement or substring matching is permitted; raw_label is preserved verbatim.
+observed_raw_aliases:
+  "Web Attack \uFFFD Brute Force": "Web Attack - Brute Force"
+  "Web Attack \uFFFD Sql Injection": "Web Attack - Sql Injection"
+  "Web Attack \uFFFD XSS": "Web Attack - XSS"

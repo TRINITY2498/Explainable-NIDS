@@ -1,0 +1,1709 @@
+{
+  "provenance": {
+    "canonical_release": "CICIDS2017_MachineLearningCVE",
+    "audit_report_validated": true,
+    "audit_report_filename": "data_audit_report.json",
+    "files": [
+      {
+        "source_file_id": 0,
+        "filename": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+        "sha256": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+        "size_bytes": 77123859
+      },
+      {
+        "source_file_id": 1,
+        "filename": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+        "sha256": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b",
+        "size_bytes": 76906168
+      },
+      {
+        "source_file_id": 2,
+        "filename": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+        "sha256": "53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000",
+        "size_bytes": 58316725
+      },
+      {
+        "source_file_id": 3,
+        "filename": "Monday-WorkingHours.pcap_ISCX.csv",
+        "sha256": "852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34",
+        "size_bytes": 176927918
+      },
+      {
+        "source_file_id": 4,
+        "filename": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+        "sha256": "6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5",
+        "size_bytes": 83102436
+      },
+      {
+        "source_file_id": 5,
+        "filename": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+        "sha256": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d",
+        "size_bytes": 52023263
+      },
+      {
+        "source_file_id": 6,
+        "filename": "Tuesday-WorkingHours.pcap_ISCX.csv",
+        "sha256": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851",
+        "size_bytes": 135078995
+      },
+      {
+        "source_file_id": 7,
+        "filename": "Wednesday-workingHours.pcap_ISCX.csv",
+        "sha256": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a",
+        "size_bytes": 225166395
+      }
+    ]
+  },
+  "configuration": {
+    "chunk_size": 5000,
+    "numeric_dtype": "float32",
+    "inf_policy": "convert_pos_and_neg_inf_to_nan",
+    "imputation_applied": false,
+    "constant_features_removed": false,
+    "deduplication_applied": false
+  },
+  "schema": {
+    "model_feature_columns": [
+      "Destination Port",
+      "Flow Duration",
+      "Total Fwd Packets",
+      "Total Backward Packets",
+      "Total Length of Fwd Packets",
+      "Total Length of Bwd Packets",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Std",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Std",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Flow IAT Mean",
+      "Flow IAT Std",
+      "Flow IAT Max",
+      "Flow IAT Min",
+      "Fwd IAT Total",
+      "Fwd IAT Mean",
+      "Fwd IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Min",
+      "Bwd IAT Total",
+      "Bwd IAT Mean",
+      "Bwd IAT Std",
+      "Bwd IAT Max",
+      "Bwd IAT Min",
+      "Fwd PSH Flags",
+      "Bwd PSH Flags",
+      "Fwd URG Flags",
+      "Bwd URG Flags",
+      "Fwd Header Length",
+      "Bwd Header Length",
+      "Fwd Packets/s",
+      "Bwd Packets/s",
+      "Min Packet Length",
+      "Max Packet Length",
+      "Packet Length Mean",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "FIN Flag Count",
+      "SYN Flag Count",
+      "RST Flag Count",
+      "PSH Flag Count",
+      "ACK Flag Count",
+      "URG Flag Count",
+      "CWE Flag Count",
+      "ECE Flag Count",
+      "Down/Up Ratio",
+      "Average Packet Size",
+      "Avg Fwd Segment Size",
+      "Avg Bwd Segment Size",
+      "Fwd Avg Bytes/Bulk",
+      "Fwd Avg Packets/Bulk",
+      "Fwd Avg Bulk Rate",
+      "Bwd Avg Bytes/Bulk",
+      "Bwd Avg Packets/Bulk",
+      "Bwd Avg Bulk Rate",
+      "Subflow Fwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Bwd Bytes",
+      "Init_Win_bytes_forward",
+      "Init_Win_bytes_backward",
+      "act_data_pkt_fwd",
+      "min_seg_size_forward",
+      "Active Mean",
+      "Active Std",
+      "Active Max",
+      "Active Min",
+      "Idle Mean",
+      "Idle Std",
+      "Idle Max",
+      "Idle Min"
+    ],
+    "target_columns": [
+      "label_15",
+      "label_9"
+    ],
+    "metadata_columns": [
+      "source_filename",
+      "raw_label"
+    ],
+    "lineage_columns": [
+      "source_file_id",
+      "source_row_number"
+    ],
+    "identifier_columns": []
+  },
+  "row_counts": {
+    "total_raw_rows": 2830743,
+    "total_cleaned_features_rows": 2830743,
+    "total_cleaned_metadata_rows": 2830743
+  },
+  "missing_and_inf_summary": {
+    "nan_before_inf_count": 1358,
+    "pos_inf_converted_to_nan_count": 4376,
+    "neg_inf_converted_to_nan_count": 0,
+    "total_nan_after_conversion_count": 5734
+  },
+  "float32_conversion": {
+    "total_overflow_count": 0,
+    "total_underflow_to_zero_count": 0,
+    "global_max_abs_precision_loss": 392.0,
+    "global_max_rel_precision_loss": 5.960454174687203e-08,
+    "per_feature": [
+      {
+        "name": "Destination Port",
+        "raw_position": 0,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Flow Duration",
+        "raw_position": 1,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.2755771187988454,
+        "max_rel_precision_loss": 5.960454174687203e-08
+      },
+      {
+        "name": "Total Fwd Packets",
+        "raw_position": 2,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Total Backward Packets",
+        "raw_position": 3,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Total Length of Fwd Packets",
+        "raw_position": 4,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Total Length of Bwd Packets",
+        "raw_position": 5,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 31.0,
+        "mean_abs_precision_loss": 6.817997960252838e-05,
+        "max_rel_precision_loss": 5.3849208004869594e-08
+      },
+      {
+        "name": "Fwd Packet Length Max",
+        "raw_position": 6,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Fwd Packet Length Min",
+        "raw_position": 7,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Fwd Packet Length Mean",
+        "raw_position": 8,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0002365000000281725,
+        "mean_abs_precision_loss": 6.449012619325775e-07,
+        "max_rel_precision_loss": 5.8808532115861154e-08
+      },
+      {
+        "name": "Fwd Packet Length Std",
+        "raw_position": 9,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.00024318750001839362,
+        "mean_abs_precision_loss": 1.495706476191448e-06,
+        "max_rel_precision_loss": 5.946117860918782e-08
+      },
+      {
+        "name": "Bwd Packet Length Max",
+        "raw_position": 10,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Bwd Packet Length Min",
+        "raw_position": 11,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Bwd Packet Length Mean",
+        "raw_position": 12,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.00012179687519164872,
+        "mean_abs_precision_loss": 2.9740102337662675e-06,
+        "max_rel_precision_loss": 5.894248777797077e-08
+      },
+      {
+        "name": "Bwd Packet Length Std",
+        "raw_position": 13,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.00033074999919335824,
+        "mean_abs_precision_loss": 7.473013535282906e-06,
+        "max_rel_precision_loss": 5.9490018992827366e-08
+      },
+      {
+        "name": "Flow Bytes/s",
+        "raw_position": 14,
+        "nan_before_inf_count": 1358,
+        "pos_inf_converted_to_nan_count": 1509,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 2867,
+        "finite_value_count": 2827876,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 64.0,
+        "mean_abs_precision_loss": 0.008437567974245759,
+        "max_rel_precision_loss": 5.952342611128164e-08
+      },
+      {
+        "name": "Flow Packets/s",
+        "raw_position": 15,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 2867,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 2867,
+        "finite_value_count": 2827876,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.05700000002980232,
+        "mean_abs_precision_loss": 0.0009234723031752589,
+        "max_rel_precision_loss": 5.9561211665086304e-08
+      },
+      {
+        "name": "Flow IAT Mean",
+        "raw_position": 16,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.017849553484662932,
+        "max_rel_precision_loss": 5.960429305881185e-08
+      },
+      {
+        "name": "Flow IAT Std",
+        "raw_position": 17,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 3.962346598505974,
+        "mean_abs_precision_loss": 0.015837412504871324,
+        "max_rel_precision_loss": 5.9494370761997505e-08
+      },
+      {
+        "name": "Flow IAT Max",
+        "raw_position": 18,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.011276544709286572,
+        "max_rel_precision_loss": 5.960401595170358e-08
+      },
+      {
+        "name": "Flow IAT Min",
+        "raw_position": 19,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.0007298437194757702,
+        "max_rel_precision_loss": 5.93508054586835e-08
+      },
+      {
+        "name": "Fwd IAT Total",
+        "raw_position": 20,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.03289348414886127,
+        "max_rel_precision_loss": 5.9590824371717554e-08
+      },
+      {
+        "name": "Fwd IAT Mean",
+        "raw_position": 21,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.014729083424468431,
+        "max_rel_precision_loss": 5.9603710426339974e-08
+      },
+      {
+        "name": "Fwd IAT Std",
+        "raw_position": 22,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 3.979153499007225,
+        "mean_abs_precision_loss": 0.013543551748627182,
+        "max_rel_precision_loss": 5.952222580744429e-08
+      },
+      {
+        "name": "Fwd IAT Max",
+        "raw_position": 23,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.01109602673220423,
+        "max_rel_precision_loss": 5.960401595170358e-08
+      },
+      {
+        "name": "Fwd IAT Min",
+        "raw_position": 24,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.005130101884911488,
+        "max_rel_precision_loss": 5.9570959228861084e-08
+      },
+      {
+        "name": "Bwd IAT Total",
+        "raw_position": 25,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.030936754060683008,
+        "max_rel_precision_loss": 5.959724539147911e-08
+      },
+      {
+        "name": "Bwd IAT Mean",
+        "raw_position": 26,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.013824029620716171,
+        "max_rel_precision_loss": 5.9604513325274406e-08
+      },
+      {
+        "name": "Bwd IAT Std",
+        "raw_position": 27,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 3.9967371970415115,
+        "mean_abs_precision_loss": 0.01029688807719826,
+        "max_rel_precision_loss": 5.958431058164412e-08
+      },
+      {
+        "name": "Bwd IAT Max",
+        "raw_position": 28,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.00914494887031426,
+        "max_rel_precision_loss": 5.960001594896427e-08
+      },
+      {
+        "name": "Bwd IAT Min",
+        "raw_position": 29,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.00455816723736489,
+        "max_rel_precision_loss": 5.958720250418794e-08
+      },
+      {
+        "name": "Fwd PSH Flags",
+        "raw_position": 30,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Bwd PSH Flags",
+        "raw_position": 31,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Fwd URG Flags",
+        "raw_position": 32,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Bwd URG Flags",
+        "raw_position": 33,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Fwd Header Length",
+        "raw_position": 34,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 392.0,
+        "mean_abs_precision_loss": 0.00030204084228063093,
+        "max_rel_precision_loss": 3.57632426131529e-08
+      },
+      {
+        "name": "Bwd Header Length",
+        "raw_position": 35,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 30.0,
+        "mean_abs_precision_loss": 3.567967844484646e-05,
+        "max_rel_precision_loss": 3.57632426131529e-08
+      },
+      {
+        "name": "Fwd Packets/s",
+        "raw_position": 36,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.05700000002980232,
+        "mean_abs_precision_loss": 0.0008113550697823816,
+        "max_rel_precision_loss": 5.9561211665086304e-08
+      },
+      {
+        "name": "Bwd Packets/s",
+        "raw_position": 37,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.04199999989941716,
+        "mean_abs_precision_loss": 0.0001166846363855493,
+        "max_rel_precision_loss": 5.9527607936747004e-08
+      },
+      {
+        "name": "Min Packet Length",
+        "raw_position": 38,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Max Packet Length",
+        "raw_position": 39,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Packet Length Mean",
+        "raw_position": 40,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.00011884374998771818,
+        "mean_abs_precision_loss": 3.1548142343629215e-06,
+        "max_rel_precision_loss": 5.9111707366382436e-08
+      },
+      {
+        "name": "Packet Length Std",
+        "raw_position": 41,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.00024268749984912574,
+        "mean_abs_precision_loss": 6.263903995191813e-06,
+        "max_rel_precision_loss": 5.9580811682697106e-08
+      },
+      {
+        "name": "Packet Length Variance",
+        "raw_position": 42,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.550680298358202,
+        "mean_abs_precision_loss": 0.008730635341712324,
+        "max_rel_precision_loss": 5.945458386220663e-08
+      },
+      {
+        "name": "FIN Flag Count",
+        "raw_position": 43,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "SYN Flag Count",
+        "raw_position": 44,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "RST Flag Count",
+        "raw_position": 45,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "PSH Flag Count",
+        "raw_position": 46,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "ACK Flag Count",
+        "raw_position": 47,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "URG Flag Count",
+        "raw_position": 48,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "CWE Flag Count",
+        "raw_position": 49,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "ECE Flag Count",
+        "raw_position": 50,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Down/Up Ratio",
+        "raw_position": 51,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Average Packet Size",
+        "raw_position": 52,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.00011839062517537968,
+        "mean_abs_precision_loss": 2.5829226773867826e-06,
+        "max_rel_precision_loss": 5.8961517633826155e-08
+      },
+      {
+        "name": "Avg Fwd Segment Size",
+        "raw_position": 53,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0002365000000281725,
+        "mean_abs_precision_loss": 6.449012618972755e-07,
+        "max_rel_precision_loss": 5.8808532115861154e-08
+      },
+      {
+        "name": "Avg Bwd Segment Size",
+        "raw_position": 54,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.00012179687519164872,
+        "mean_abs_precision_loss": 2.9740102338016498e-06,
+        "max_rel_precision_loss": 5.894248777797077e-08
+      },
+      {
+        "name": "Fwd Avg Bytes/Bulk",
+        "raw_position": 56,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Fwd Avg Packets/Bulk",
+        "raw_position": 57,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Fwd Avg Bulk Rate",
+        "raw_position": 58,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Bwd Avg Bytes/Bulk",
+        "raw_position": 59,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Bwd Avg Packets/Bulk",
+        "raw_position": 60,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Bwd Avg Bulk Rate",
+        "raw_position": 61,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Subflow Fwd Packets",
+        "raw_position": 62,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Subflow Fwd Bytes",
+        "raw_position": 63,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Subflow Bwd Packets",
+        "raw_position": 64,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Subflow Bwd Bytes",
+        "raw_position": 65,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 31.0,
+        "mean_abs_precision_loss": 0.00026318178654861994,
+        "max_rel_precision_loss": 5.835181675755643e-08
+      },
+      {
+        "name": "Init_Win_bytes_forward",
+        "raw_position": 66,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "Init_Win_bytes_backward",
+        "raw_position": 67,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "act_data_pkt_fwd",
+        "raw_position": 68,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 0.0,
+        "mean_abs_precision_loss": 0.0,
+        "max_rel_precision_loss": 0.0
+      },
+      {
+        "name": "min_seg_size_forward",
+        "raw_position": 69,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 5.0,
+        "mean_abs_precision_loss": 2.437522586826144e-05,
+        "max_rel_precision_loss": 1.19210379533304e-08
+      },
+      {
+        "name": "Active Mean",
+        "raw_position": 70,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 2.0,
+        "mean_abs_precision_loss": 0.0003202948645295204,
+        "max_rel_precision_loss": 5.957727658327655e-08
+      },
+      {
+        "name": "Active Std",
+        "raw_position": 71,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 1.6669624000787735,
+        "mean_abs_precision_loss": 0.0008508037340390752,
+        "max_rel_precision_loss": 5.9495230822478896e-08
+      },
+      {
+        "name": "Active Max",
+        "raw_position": 72,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 6.358754574329071e-05,
+        "max_rel_precision_loss": 5.95587187323427e-08
+      },
+      {
+        "name": "Active Min",
+        "raw_position": 73,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 2.0,
+        "mean_abs_precision_loss": 6.712018717347353e-06,
+        "max_rel_precision_loss": 5.7314062435073913e-08
+      },
+      {
+        "name": "Idle Mean",
+        "raw_position": 74,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.01822849606579948,
+        "max_rel_precision_loss": 5.960207627408825e-08
+      },
+      {
+        "name": "Idle Std",
+        "raw_position": 75,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 3.839678704738617,
+        "mean_abs_precision_loss": 0.0014009533837347707,
+        "max_rel_precision_loss": 5.9463410133870844e-08
+      },
+      {
+        "name": "Idle Max",
+        "raw_position": 76,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.010178599752785752,
+        "max_rel_precision_loss": 5.960207627408825e-08
+      },
+      {
+        "name": "Idle Min",
+        "raw_position": 77,
+        "nan_before_inf_count": 0,
+        "pos_inf_converted_to_nan_count": 0,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 0,
+        "finite_value_count": 2830743,
+        "overflow_count": 0,
+        "underflow_to_zero_count": 0,
+        "max_abs_precision_loss": 4.0,
+        "mean_abs_precision_loss": 0.008893071536342225,
+        "max_rel_precision_loss": 5.960207627408825e-08
+      }
+    ]
+  },
+  "labels": {
+    "observed_raw": {
+      "BENIGN": 2273097,
+      "Bot": 1966,
+      "DDoS": 128027,
+      "DoS GoldenEye": 10293,
+      "DoS Hulk": 231073,
+      "DoS Slowhttptest": 5499,
+      "DoS slowloris": 5796,
+      "FTP-Patator": 7938,
+      "Heartbleed": 11,
+      "Infiltration": 36,
+      "PortScan": 158930,
+      "SSH-Patator": 5897,
+      "Web Attack \ufffd Brute Force": 1507,
+      "Web Attack \ufffd Sql Injection": 21,
+      "Web Attack \ufffd XSS": 652
+    },
+    "canonical_15": {
+      "BENIGN": 2273097,
+      "Bot": 1966,
+      "DDoS": 128027,
+      "DoS GoldenEye": 10293,
+      "DoS Hulk": 231073,
+      "DoS Slowhttptest": 5499,
+      "DoS slowloris": 5796,
+      "FTP-Patator": 7938,
+      "Heartbleed": 11,
+      "Infiltration": 36,
+      "PortScan": 158930,
+      "SSH-Patator": 5897,
+      "Web Attack - Brute Force": 1507,
+      "Web Attack - Sql Injection": 21,
+      "Web Attack - XSS": 652
+    },
+    "family_9": {
+      "Benign": 2273097,
+      "Bot": 1966,
+      "Brute Force": 13835,
+      "DDoS": 128027,
+      "DoS": 252661,
+      "Heartbleed": 11,
+      "Infiltration": 36,
+      "PortScan": 158930,
+      "Web Attack": 2180
+    },
+    "rare_classes_under_100_rows": {
+      "Heartbleed": 11,
+      "Infiltration": 36,
+      "Web Attack - Sql Injection": 21
+    }
+  },
+  "memory_usage": {
+    "method": "psutil.Process.memory_info().rss sampled via background timer and explicit per-chunk checkpoints",
+    "sampling_interval_sec": 0.25,
+    "initial_rss_mb": 80.61,
+    "peak_rss_mb": 125.36,
+    "final_rss_mb": 94.42,
+    "sample_count": 2198,
+    "host_total_mb": 7985.69,
+    "host_available_at_start_mb": 1533.34,
+    "host_available_at_end_mb": 1119.45
+  },
+  "files": [
+    {
+      "source_file_id": 0,
+      "filename": "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv",
+      "sha256": "6ff1580f5f81c0ae28a26f7631721018577f5f7c5e0feac28b795fcfe7b411ee",
+      "file_size_bytes": 77123859,
+      "encoding": "utf-8-sig",
+      "chunk_count": 46,
+      "raw_row_count": 225745,
+      "cleaned_features_row_count": 225745,
+      "cleaned_metadata_row_count": 225745,
+      "features_parquet": "features/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.parquet",
+      "metadata_parquet": "metadata/Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.parquet",
+      "duplicate_column_decision": {
+        "present_count": 2,
+        "positions": [
+          34,
+          55
+        ],
+        "raw_names": [
+          " Fwd Header Length",
+          " Fwd Header Length"
+        ],
+        "retained_position": 34,
+        "dropped_duplicate_position": 55,
+        "verified_identical": true
+      },
+      "missing_and_inf": {
+        "nan_before_inf_count": 4,
+        "pos_inf_converted_to_nan_count": 64,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 68
+      },
+      "labels": {
+        "observed_raw": {
+          "BENIGN": 97718,
+          "DDoS": 128027
+        },
+        "canonical_15": {
+          "BENIGN": 97718,
+          "DDoS": 128027
+        },
+        "family_9": {
+          "Benign": 97718,
+          "DDoS": 128027
+        }
+      }
+    },
+    {
+      "source_file_id": 1,
+      "filename": "Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv",
+      "sha256": "ca1824c51bfbb7b3c72290a11be04366ba8815878c6a1cc5c44cb1cee269e99b",
+      "file_size_bytes": 76906168,
+      "encoding": "utf-8-sig",
+      "chunk_count": 58,
+      "raw_row_count": 286467,
+      "cleaned_features_row_count": 286467,
+      "cleaned_metadata_row_count": 286467,
+      "features_parquet": "features/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.parquet",
+      "metadata_parquet": "metadata/Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.parquet",
+      "duplicate_column_decision": {
+        "present_count": 2,
+        "positions": [
+          34,
+          55
+        ],
+        "raw_names": [
+          " Fwd Header Length",
+          " Fwd Header Length"
+        ],
+        "retained_position": 34,
+        "dropped_duplicate_position": 55,
+        "verified_identical": true
+      },
+      "missing_and_inf": {
+        "nan_before_inf_count": 15,
+        "pos_inf_converted_to_nan_count": 727,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 742
+      },
+      "labels": {
+        "observed_raw": {
+          "BENIGN": 127537,
+          "PortScan": 158930
+        },
+        "canonical_15": {
+          "BENIGN": 127537,
+          "PortScan": 158930
+        },
+        "family_9": {
+          "Benign": 127537,
+          "PortScan": 158930
+        }
+      }
+    },
+    {
+      "source_file_id": 2,
+      "filename": "Friday-WorkingHours-Morning.pcap_ISCX.csv",
+      "sha256": "53a41c24d570ea83b7ac55b2e94df94e7a8216aeb80a2af0246b6bc8bb543000",
+      "file_size_bytes": 58316725,
+      "encoding": "utf-8-sig",
+      "chunk_count": 39,
+      "raw_row_count": 191033,
+      "cleaned_features_row_count": 191033,
+      "cleaned_metadata_row_count": 191033,
+      "features_parquet": "features/Friday-WorkingHours-Morning.pcap_ISCX.parquet",
+      "metadata_parquet": "metadata/Friday-WorkingHours-Morning.pcap_ISCX.parquet",
+      "duplicate_column_decision": {
+        "present_count": 2,
+        "positions": [
+          34,
+          55
+        ],
+        "raw_names": [
+          " Fwd Header Length",
+          " Fwd Header Length"
+        ],
+        "retained_position": 34,
+        "dropped_duplicate_position": 55,
+        "verified_identical": true
+      },
+      "missing_and_inf": {
+        "nan_before_inf_count": 28,
+        "pos_inf_converted_to_nan_count": 216,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 244
+      },
+      "labels": {
+        "observed_raw": {
+          "BENIGN": 189067,
+          "Bot": 1966
+        },
+        "canonical_15": {
+          "BENIGN": 189067,
+          "Bot": 1966
+        },
+        "family_9": {
+          "Benign": 189067,
+          "Bot": 1966
+        }
+      }
+    },
+    {
+      "source_file_id": 3,
+      "filename": "Monday-WorkingHours.pcap_ISCX.csv",
+      "sha256": "852c4beb34eda186f32561fa79df7a0747e92e1a6535b01270820dd9ffe17f34",
+      "file_size_bytes": 176927918,
+      "encoding": "utf-8-sig",
+      "chunk_count": 106,
+      "raw_row_count": 529918,
+      "cleaned_features_row_count": 529918,
+      "cleaned_metadata_row_count": 529918,
+      "features_parquet": "features/Monday-WorkingHours.pcap_ISCX.parquet",
+      "metadata_parquet": "metadata/Monday-WorkingHours.pcap_ISCX.parquet",
+      "duplicate_column_decision": {
+        "present_count": 2,
+        "positions": [
+          34,
+          55
+        ],
+        "raw_names": [
+          " Fwd Header Length",
+          " Fwd Header Length"
+        ],
+        "retained_position": 34,
+        "dropped_duplicate_position": 55,
+        "verified_identical": true
+      },
+      "missing_and_inf": {
+        "nan_before_inf_count": 64,
+        "pos_inf_converted_to_nan_count": 810,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 874
+      },
+      "labels": {
+        "observed_raw": {
+          "BENIGN": 529918
+        },
+        "canonical_15": {
+          "BENIGN": 529918
+        },
+        "family_9": {
+          "Benign": 529918
+        }
+      }
+    },
+    {
+      "source_file_id": 4,
+      "filename": "Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv",
+      "sha256": "6bcda3857c2504676034e3ea57762d38393cc734cb377a726bd5cb153961b1b5",
+      "file_size_bytes": 83102436,
+      "encoding": "utf-8-sig",
+      "chunk_count": 58,
+      "raw_row_count": 288602,
+      "cleaned_features_row_count": 288602,
+      "cleaned_metadata_row_count": 288602,
+      "features_parquet": "features/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.parquet",
+      "metadata_parquet": "metadata/Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.parquet",
+      "duplicate_column_decision": {
+        "present_count": 2,
+        "positions": [
+          34,
+          55
+        ],
+        "raw_names": [
+          " Fwd Header Length",
+          " Fwd Header Length"
+        ],
+        "retained_position": 34,
+        "dropped_duplicate_position": 55,
+        "verified_identical": true
+      },
+      "missing_and_inf": {
+        "nan_before_inf_count": 18,
+        "pos_inf_converted_to_nan_count": 396,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 414
+      },
+      "labels": {
+        "observed_raw": {
+          "BENIGN": 288566,
+          "Infiltration": 36
+        },
+        "canonical_15": {
+          "BENIGN": 288566,
+          "Infiltration": 36
+        },
+        "family_9": {
+          "Benign": 288566,
+          "Infiltration": 36
+        }
+      }
+    },
+    {
+      "source_file_id": 5,
+      "filename": "Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv",
+      "sha256": "d67066211fb1689c78406f1506f4c44704ecb92088353d5c96d96d6474eb819d",
+      "file_size_bytes": 52023263,
+      "encoding": "utf-8-sig",
+      "chunk_count": 35,
+      "raw_row_count": 170366,
+      "cleaned_features_row_count": 170366,
+      "cleaned_metadata_row_count": 170366,
+      "features_parquet": "features/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.parquet",
+      "metadata_parquet": "metadata/Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.parquet",
+      "duplicate_column_decision": {
+        "present_count": 2,
+        "positions": [
+          34,
+          55
+        ],
+        "raw_names": [
+          " Fwd Header Length",
+          " Fwd Header Length"
+        ],
+        "retained_position": 34,
+        "dropped_duplicate_position": 55,
+        "verified_identical": true
+      },
+      "missing_and_inf": {
+        "nan_before_inf_count": 20,
+        "pos_inf_converted_to_nan_count": 250,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 270
+      },
+      "labels": {
+        "observed_raw": {
+          "BENIGN": 168186,
+          "Web Attack \ufffd Brute Force": 1507,
+          "Web Attack \ufffd Sql Injection": 21,
+          "Web Attack \ufffd XSS": 652
+        },
+        "canonical_15": {
+          "BENIGN": 168186,
+          "Web Attack - Brute Force": 1507,
+          "Web Attack - Sql Injection": 21,
+          "Web Attack - XSS": 652
+        },
+        "family_9": {
+          "Benign": 168186,
+          "Web Attack": 2180
+        }
+      }
+    },
+    {
+      "source_file_id": 6,
+      "filename": "Tuesday-WorkingHours.pcap_ISCX.csv",
+      "sha256": "52b8692ae8c7d2ed04671fe2b98335693c0a92c7ab157d8c8b534d6523080851",
+      "file_size_bytes": 135078995,
+      "encoding": "utf-8-sig",
+      "chunk_count": 90,
+      "raw_row_count": 445909,
+      "cleaned_features_row_count": 445909,
+      "cleaned_metadata_row_count": 445909,
+      "features_parquet": "features/Tuesday-WorkingHours.pcap_ISCX.parquet",
+      "metadata_parquet": "metadata/Tuesday-WorkingHours.pcap_ISCX.parquet",
+      "duplicate_column_decision": {
+        "present_count": 2,
+        "positions": [
+          34,
+          55
+        ],
+        "raw_names": [
+          " Fwd Header Length",
+          " Fwd Header Length"
+        ],
+        "retained_position": 34,
+        "dropped_duplicate_position": 55,
+        "verified_identical": true
+      },
+      "missing_and_inf": {
+        "nan_before_inf_count": 201,
+        "pos_inf_converted_to_nan_count": 327,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 528
+      },
+      "labels": {
+        "observed_raw": {
+          "BENIGN": 432074,
+          "FTP-Patator": 7938,
+          "SSH-Patator": 5897
+        },
+        "canonical_15": {
+          "BENIGN": 432074,
+          "FTP-Patator": 7938,
+          "SSH-Patator": 5897
+        },
+        "family_9": {
+          "Benign": 432074,
+          "Brute Force": 13835
+        }
+      }
+    },
+    {
+      "source_file_id": 7,
+      "filename": "Wednesday-workingHours.pcap_ISCX.csv",
+      "sha256": "893c27dc968bf7a8adef1689f90be55ca4a4dc3088fb63d6ff247ac56856df2a",
+      "file_size_bytes": 225166395,
+      "encoding": "utf-8-sig",
+      "chunk_count": 139,
+      "raw_row_count": 692703,
+      "cleaned_features_row_count": 692703,
+      "cleaned_metadata_row_count": 692703,
+      "features_parquet": "features/Wednesday-workingHours.pcap_ISCX.parquet",
+      "metadata_parquet": "metadata/Wednesday-workingHours.pcap_ISCX.parquet",
+      "duplicate_column_decision": {
+        "present_count": 2,
+        "positions": [
+          34,
+          55
+        ],
+        "raw_names": [
+          " Fwd Header Length",
+          " Fwd Header Length"
+        ],
+        "retained_position": 34,
+        "dropped_duplicate_position": 55,
+        "verified_identical": true
+      },
+      "missing_and_inf": {
+        "nan_before_inf_count": 1008,
+        "pos_inf_converted_to_nan_count": 1586,
+        "neg_inf_converted_to_nan_count": 0,
+        "total_nan_after_conversion_count": 2594
+      },
+      "labels": {
+        "observed_raw": {
+          "BENIGN": 440031,
+          "DoS GoldenEye": 10293,
+          "DoS Hulk": 231073,
+          "DoS Slowhttptest": 5499,
+          "DoS slowloris": 5796,
+          "Heartbleed": 11
+        },
+        "canonical_15": {
+          "BENIGN": 440031,
+          "DoS GoldenEye": 10293,
+          "DoS Hulk": 231073,
+          "DoS Slowhttptest": 5499,
+          "DoS slowloris": 5796,
+          "Heartbleed": 11
+        },
+        "family_9": {
+          "Benign": 440031,
+          "DoS": 252661,
+          "Heartbleed": 11
+        }
+      }
+    }
+  ]
+}

@@ -1,41 +1,63 @@
 # Explainable-NIDS: ML-Based Network Intrusion Detection with Explainable AI
 
-A research-driven Network Intrusion Detection System (NIDS) centered on the **CICIDS2017** dataset, leakage-safe preprocessing, multi-model benchmarking (Random Forest, XGBoost, MLP), **TreeSHAP** and **LIME** explainability, SHAP additivity verification, explanation stability, and SHAP–LIME agreement using Jaccard similarity.
+A research-driven offline Network Intrusion Detection System (NIDS) centered on the **CICIDS2017** (`MachineLearningCVE`) dataset, leakage-safe data auditing and preprocessing, multi-model benchmarking (**Random Forest**, **XGBoost**, **MLP**), **TreeSHAP** and **LIME** explainability, explanation stability, SHAP–LIME Jaccard agreement, and a dedicated **Research & XAI Inspection Dashboard**.
 
-> **Project Independence:** `Explainable-NIDS` is strictly independent from *SentinelSOC*. It does not include incident management, alert triage, case management, security orchestration, automated incident response, or LLM-based report generation.
+> **Project Independence & Frozen Scope:** `Explainable-NIDS` is strictly independent from *SentinelSOC*. It excludes IoT/ESP32/Raspberry Pi/MQTT/edge monitoring, LLMs, PostgreSQL, SOC alert triage, case management, automated incident response, and real-time packet detection.
+
+## Frozen Final Scope
+
+1. CICIDS2017 (`MachineLearningCVE`) data preparation, audit, and streaming `float32` Parquet cleaning
+2. Random Forest (planned M3)
+3. XGBoost (planned M3)
+4. MLP (planned M3)
+5. SHAP global and local explanations (planned M4)
+6. LIME cross-check (planned M4)
+7. Explanation stability (planned M4)
+8. SHAP–LIME Jaccard agreement (planned M4)
+9. Research & XAI Inspection Dashboard (`dashboard/` — frontend visual prototype complete)
 
 ## Workspace & Target Environment
 
 - **Verified Workspace Path:** `E:\Explainable NIDS`
-- **OS / Python:** Windows 11, Python 3.12
-- **Hardware Context:** 8 GB physical RAM (requires chunked/per-file CSV processing, `float32` storage, bounded samples, limited worker threads, and measured `psutil` RSS tracking)
+- **OS / Python / Node:** Windows 11, Python 3.12.0, Node.js v22.15.0 / npm 10.9.2
+- **Hardware Context:** 8 GB physical RAM (requires chunked CSV streaming, `float32` Parquet storage, bounded memory footprints, and measured `psutil` RSS tracking)
 
-## Repository Layout (Milestone 1A)
+## Repository Layout
 
-- `configs/` — Dataset paths and explicit 15-class / 9-family label mappings
-- `docs/` — Architecture, label taxonomy, and preprocessing decision records
+- `configs/` — Dataset paths and explicit 15-class / 9-family label mappings (`observed_raw_aliases` verified)
+- `docs/` — Architecture, label taxonomy, preprocessing decisions, and [final_project_report.md](docs/final_project_report.md)
 - `data/raw/` — Manually placed canonical CICIDS2017 CSVs (gitignored)
-- `data/processed/` — Cleaned `float32` Parquet outputs (gitignored; generated in M1C)
-- `src/explainable_nids/` — Modular research package
-- `tests/` — Automated unit and data-integrity tests
+- `data/processed/` — Cleaned `float32` Parquet outputs and `CURRENT_RUN.json` (gitignored)
+- `reports/tables/` — Reproducible audit and cleaning summary manifests (JSON & Markdown)
+- `src/explainable_nids/` — Modular research Python package (M1A–M1C complete)
+- `tests/` — Automated unit and data-integrity tests (`29` tests passing)
+- `dashboard/` — Standalone React + Vite + TypeScript Research & XAI Inspection Dashboard prototype
 
-## Setup (Milestone 1)
+## Setup & Commands (Windows PowerShell)
 
 ```powershell
 cd "E:\Explainable NIDS"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -e ".[dev]"
-pytest
+.\.venv\Scripts\pytest.exe
 ```
 
-## CLI Commands
+### CLI Commands (M1B & M1C Implemented)
 
-- **Available (Milestone 1B):** `python -m explainable_nids.cli audit` — Chunked raw CSV audit (schema, duplicates, conflicting labels, `±inf`/`NaN`, label mapping, and `psutil` RSS report)
-- **Available (Milestone 1C):** `python -m explainable_nids.cli clean` — Streaming `float32` Parquet export (`data/processed/{features,metadata,manifests}` and `reports/tables/cleaning_summary.{json,md}`) without imputation, deduplication, or constant-feature removal
+- **Dataset Audit:** `.\.venv\Scripts\python.exe -m explainable_nids.cli audit --chunk-size 5000 --sampling-interval 0.25 --min-available-ram-mb 256`
+- **Dataset Cleaning:** `.\.venv\Scripts\python.exe -m explainable_nids.cli clean --audit-report "E:\Explainable NIDS\reports\tables\data_audit_report.json" --chunk-size 5000 --sampling-interval 0.25 --min-available-ram-mb 1024`
 
-## Current Status
+### Dashboard Prototype (`dashboard/`)
 
-- **Milestone 1A (Complete):** Repository scaffolding, Git hygiene, configuration, documentation, minimal package initialization, and configuration tests.
-- **Milestone 1B (Complete):** Per-file/chunked data audit utilities, raw header inspection, two-concept duplicate verification, `psutil` RSS monitoring, and `audit` CLI.
-- **Milestone 1C (Active):** Streaming data cleaning, identifier metadata separation, `float32` Parquet export with overflow/precision checks, atomic staging, and `clean` CLI.
+```powershell
+cd "E:\Explainable NIDS\dashboard"
+npm install
+npm run dev
+```
+
+## Current Implementation Status
+
+- **Implemented & Verified (M1A–M1C):** Scaffolding, configuration, chunked raw-vs-feature duplicate & quality audit (`2,830,743` rows, `0` unmapped, `603.06 MiB` peak RSS), and streaming `float32` Parquet cleaner (`run_1a7f44031798`, `125.36 MiB` peak RSS, `29` passing pytest tests).
+- **Implemented Visual Prototype:** Standalone dark-themed Research & XAI Inspection Dashboard (`dashboard/`, not yet connected to backend API/manifests).
+- **Planned / Incomplete (M2–M4):** Stratified 80:20 train/test split & train-only preprocessing (`M2`), RF/XGBoost/MLP training & FAR/F1 evaluation (`M3`), and TreeSHAP/LIME/stability/Jaccard verification (`M4`).
