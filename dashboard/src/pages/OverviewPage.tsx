@@ -1,80 +1,124 @@
-import { EmptyStatePanel } from "../components/EmptyStatePanel";
+import { useCallback, useEffect, useState } from "react";
+import { researchApi } from "../api/client";
+import { ApiStatePanel } from "../components/ApiStatePanel";
 import { MetricCard } from "../components/MetricCard";
 import { SectionCard } from "../components/SectionCard";
 import { StatusBadge } from "../components/StatusBadge";
-import type { DashboardDataContract, LabelFormulation } from "../types/research";
+import type { ApiOverviewResponse, ApiTargetColumn } from "../types/api";
+import type { LabelFormulation } from "../types/research";
 
 interface OverviewPageProps {
-  data: DashboardDataContract;
   formulation: LabelFormulation;
 }
 
-export function OverviewPage({ data, formulation }: OverviewPageProps) {
-  const formulationLabel =
-    formulation === "15_class" ? "15 Original Classes" : "9 Attack Families";
+function toTarget(f: LabelFormulation): ApiTargetColumn {
+  return f === "15_class" ? "label_15" : "label_9";
+}
+
+export function OverviewPage({ formulation }: OverviewPageProps) {
+  const [data, setData] = useState<ApiOverviewResponse | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [retryNonce, setRetryNonce] = useState(0);
+
+  const retry = useCallback(() => setRetryNonce((n) => n + 1), []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    setError(null);
+    researchApi
+      .getOverview(controller.signal)
+      .then((res) => setData(res))
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setError(err instanceof Error ? err.message : "Failed to load overview.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setLoading(false);
+      });
+    return () => controller.abort();
+  }, [retryNonce]);
+
+  if (loading || error || !data) {
+    return (
+      <ApiStatePanel
+        loading={loading}
+        error={error}
+        onRetry={retry}
+        title="Overview"
+      />
+    );
+  }
+
+  const targetCol = toTarget(formulation);
+  const activeSplit = data.splits[targetCol];
 
   return (
     <>
       <SectionCard
         title="ML-Based Network Intrusion Detection with Explainable AI"
-        subtitle="Research workspace investigating leakage-safe CICIDS2017 classification, TreeSHAP & LIME explainability, perturbation stability, and SHAP–LIME Jaccard agreement."
-        badgeTone="info"
-        badgeLabel={`Active View: ${formulationLabel}`}
+        subtitle={`${data.service_name} — offline evaluation of CICIDS2017 M1–M4 artifacts.`}
+        badgeTone="completed"
+        badgeLabel={`Active Task: ${targetCol} (${formulation === "15_class" ? "15 Classes" : "9 Families"})`}
       >
         <div className="kv-grid">
           <div className="kv-item">
             <div className="kv-key">Canonical Dataset Release</div>
-            <div className="kv-val mono">{data.canonicalRelease}</div>
+            <div className="kv-val mono">{data.canonical_release}</div>
           </div>
           <div className="kv-item">
-            <div className="kv-key">Evaluation Split Strategy</div>
-            <div className="kv-val">{data.splitPolicy}</div>
+            <div className="kv-key">Active M1C Cleaning Run</div>
+            <div className="kv-val mono">{data.active_cleaning_run_id}</div>
           </div>
           <div className="kv-item">
-            <div className="kv-key">Target Formulations</div>
-            <div className="kv-val">15 Original Labels vs. 9 Broader Families</div>
+            <div className="kv-key">Active M2A Split Run ({targetCol})</div>
+            <div className="kv-val mono">
+              {activeSplit.split_run_id} ({activeSplit.row_counts.train_rows.toLocaleString()} /{" "}
+              {activeSplit.row_counts.test_rows.toLocaleString()})
+            </div>
           </div>
           <div className="kv-item">
-            <div className="kv-key">Project Boundary</div>
-            <div className="kv-val">Research &amp; XAI Only (Independent of SentinelSOC)</div>
+            <div className="kv-key">Snapshot Consistency</div>
+            <div className="kv-val mono">
+              {data.snapshot.status} ({data.snapshot.path})
+            </div>
           </div>
         </div>
       </SectionCard>
 
       <div className="grid-4">
         <MetricCard
-          label="Validated Dataset Rows"
-          value={null}
-          emptyText="Awaiting data"
-          caption="Requires real CICIDS2017 audit + cleaning JSON"
+          label="Audited & Cleaned Rows"
+          value={data.audited_rows.toLocaleString()}
+          caption={`${data.file_count} CSVs · ${data.unmapped_labels} unmapped labels`}
         />
         <MetricCard
-          label="ML Models Trained (M3)"
-          value="0 / 3"
-          caption="RF, XGBoost & MLP — Not yet trained"
+          label="M3 Subset Models Trained"
+          value={`${data.models_completed} / ${data.models_expected}`}
+          caption="Class-capped (2,000 train / 500 test max/class)"
         />
         <MetricCard
-          label="XAI Faithfulness Suite (M4)"
-          value={null}
-          emptyText="Pending"
-          caption="TreeSHAP additivity, LIME & Jaccard@k"
+          label="M4 Bounded XAI Runs"
+          value={`${data.xai_completed} / ${data.xai_expected}`}
+          caption="5 class-diverse test instances per model/task"
         />
         <MetricCard
-          label="Backend API Connection"
-          value="Offline"
-          caption="Visual prototype — no live endpoint"
+          label="Full-Scale M2B Real Fit"
+          value="Pending"
+          caption="Synthetically tested · 864.88 MiB available RAM during check"
         />
       </div>
 
       <div className="grid-asymmetric">
         <SectionCard
-          title="Research Pipeline Stages"
-          subtitle="Incremental milestone progression from data provenance through XAI evaluation."
+          title="Research Pipeline Stages (M1–M4)"
+          subtitle="Live status computed by Local Explainable-NIDS Research Backend."
           badgeTone="completed"
-          badgeLabel="M1A–M1C Code Complete"
+          badgeLabel="Live API Response"
         >
           <div className="stage-list">
-            {data.pipelineStages.map((stage) => (
+            {data.pipeline_stages.map((stage) => (
               <div key={stage.id} className="stage-row">
                 <div className="stage-left">
                   <span className="stage-code">{stage.milestone}</span>
@@ -83,7 +127,7 @@ export function OverviewPage({ data, formulation }: OverviewPageProps) {
                     <p className="stage-summary">{stage.summary}</p>
                   </div>
                 </div>
-                <StatusBadge tone={stage.status} label={stage.statusLabel} />
+                <StatusBadge tone={stage.status} label={stage.status_label} />
               </div>
             ))}
           </div>
@@ -91,54 +135,50 @@ export function OverviewPage({ data, formulation }: OverviewPageProps) {
 
         <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
           <SectionCard
-            title="Dataset Audit & Preprocessing Status"
-            subtitle="M1B/M1C invariants ready for canonical CICIDS2017 execution."
-            badgeTone="pending"
-            badgeLabel="Awaiting validated data"
+            title="M1C & M2 Schema Contract"
+            subtitle="Verified feature separation and split row invariants."
+            badgeTone="completed"
+            badgeLabel={`${data.model_feature_count} float32 Features`}
           >
             <div className="kv-grid">
               <div className="kv-item">
-                <div className="kv-key">Audit Report</div>
-                <div className="kv-val">Not loaded in UI</div>
+                <div className="kv-key">float32 Overflows</div>
+                <div className="kv-val mono">{data.float32_overflows}</div>
               </div>
               <div className="kv-item">
-                <div className="kv-key">Cleaning Run</div>
-                <div className="kv-val">Awaiting CURRENT_RUN.json</div>
-              </div>
-              <div className="kv-item">
-                <div className="kv-key">Imputation / Feature Drop</div>
-                <div className="kv-val">Disabled in M1 (Train-only M2)</div>
-              </div>
-              <div className="kv-item">
-                <div className="kv-key">Numeric Format</div>
-                <div className="kv-val mono">float32 Parquet + ±inf→NaN</div>
+                <div className="kv-key">Lineage Overlap ({targetCol})</div>
+                <div className="kv-val mono">
+                  {activeSplit.row_counts.lineage_overlap_count} (row-level only)
+                </div>
               </div>
             </div>
-
-            <div>
-              <div className="kv-key" style={{ marginBottom: "6px" }}>
-                Disjoint Schema Column Contract
-              </div>
-              <div className="chip-list">
-                <span className="schema-chip">target: label_15, label_9</span>
-                <span className="schema-chip">lineage: source_file_id, source_row_number</span>
-                <span className="schema-chip">metadata: source_filename, identifiers, raw_label</span>
-              </div>
+            <div className="chip-list">
+              <span className="schema-chip">
+                features: {data.schema_groups.model_feature_columns.length} float32
+              </span>
+              <span className="schema-chip">
+                targets: {data.schema_groups.target_columns.join(", ")}
+              </span>
+              <span className="schema-chip">
+                lineage: {data.schema_groups.lineage_columns.join(", ")}
+              </span>
+              <span className="schema-chip">
+                metadata: {data.schema_groups.metadata_columns.join(", ")}
+              </span>
             </div>
           </SectionCard>
 
           <SectionCard
-            title="Pending ML & XAI Experiments"
-            subtitle="Milestones M2–M4 have not been executed yet."
+            title="Explicit Research Disclosures"
+            subtitle="Scope and computational boundaries reported by backend."
             badgeTone="pending"
-            badgeLabel="Not yet trained"
+            badgeLabel="Limitations"
           >
-            <EmptyStatePanel
-              title="No experiment results available"
-              description="Stratified 80:20 splitting, model training (Random Forest, XGBoost, MLP), and TreeSHAP/LIME cross-checks will populate this workspace once Milestones M2–M4 are run."
-              contractHint="Future source: reports/tables/model_comparison_*.json"
-              variant="panel"
-            />
+            {data.limitations.map((item) => (
+              <div key={item} className="note-callout">
+                {item}
+              </div>
+            ))}
           </SectionCard>
         </div>
       </div>

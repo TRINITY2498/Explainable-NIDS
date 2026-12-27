@@ -86,11 +86,30 @@ cd "E:\Explainable NIDS"
   - `label_15 / mlp` (`xai_mlp_e9ecee9020`): PermutationExplainer additivity `unavailable`, Jaccard@5 `0.0722`, Jaccard@10 `0.0786`, LIME seed J@5 `0.3722`, SHAP pert J@5 `0.4246` (`470.41 MiB`)
 - **Limitation:** Bounded to `5` test instances per combination; SHAP–LIME Top-k Jaccard overlap is low (`0.07`–`0.29`), showing structural divergence between tree/permutation Shapley values and local LIME surrogates.
 
-### 6. Dashboard Visual Prototype (`dashboard/`)
+### 6. Live Local FastAPI Backend & Connected Dashboard
+
+Start the two processes in **two separate PowerShell terminals** (do not bind `0.0.0.0`; local loopback `127.0.0.1` only):
+
+**PowerShell Terminal 1 — Start FastAPI Backend (`127.0.0.1:8000`):**
+
+```powershell
+cd "E:\Explainable NIDS"
+.\.venv\Scripts\python.exe -m uvicorn explainable_nids.api.app:app --host 127.0.0.1 --port 8000
+```
+
+**PowerShell Terminal 2 — Start React/Vite Dashboard (`127.0.0.1:5173`):**
 
 ```powershell
 cd "E:\Explainable NIDS\dashboard"
 npm run dev
 ```
 
-Open `http://127.0.0.1:5173` and inspect all six pages (`Overview`, `Dataset Explorer`, `Model Experiments`, `XAI Explorer`, `Explanation Quality`, `Research Reports`). Confirm honest prototype status (`Backend: Not Connected`) and note verbally that backend/JSON wiring to `reports/tables/*.json` is future work.
+Open `http://127.0.0.1:5173` (Vite proxies `/api/*` to `http://127.0.0.1:8000`):
+- Confirm the top banner reads **Local Explainable-NIDS Research Backend** with `API Connected (Offline)` and snapshot status `current`.
+- Walk through all six pages (**Overview**, **Dataset Explorer**, **Model Experiments**, **XAI Explorer**, **Explanation Quality**, **Research Reports**), toggling `15-Class` / `9-Family`, switching models (`RF`, `XGBoost`, `MLP`), switching explained instances (`#1`–`#5`), and previewing Markdown/JSON reports.
+
+#### Troubleshooting Backend & Snapshot Issues
+
+- **`Backend Unreachable` / `/api` errors in UI:** Ensure Terminal 1 (`uvicorn explainable_nids.api.app:app --host 127.0.0.1 --port 8000`) is running before refreshing `http://127.0.0.1:5173`. Verify directly with `Invoke-RestMethod http://127.0.0.1:8000/api/health`.
+- **Snapshot Warning (`outdated` / `missing`):** Run `npm run sync-snapshot` inside `E:\Explainable NIDS\dashboard` to regenerate `dashboard/src/data/verifiedSnapshot.json` from `reports/tables/` and `artifacts/`.
+- **Offline Boundary:** Keep both servers on `127.0.0.1`; this is an offline read-only research API (not real-time traffic capture or SentinelSOC).

@@ -63,7 +63,13 @@ def _build_synthetic_m2_workspace(tmp_path: Path) -> tuple[Path, Path, Path]:
     (raw_dir / "synthetic.csv").write_text("\n".join(rows) + "\n", encoding="utf-8")
 
     mapping_cfg = load_label_mapping_config()
-    run_dataset_audit(raw_dir=raw_dir, mapping_cfg=mapping_cfg, output_dir=audit_dir, chunk_size=30)
+    run_dataset_audit(
+        raw_dir=raw_dir,
+        mapping_cfg=mapping_cfg,
+        output_dir=audit_dir,
+        chunk_size=30,
+        min_available_ram_mb=1.0,
+    )
     run_dataset_cleaning(
         raw_dir=raw_dir,
         processed_dir=processed_dir,
@@ -71,6 +77,7 @@ def _build_synthetic_m2_workspace(tmp_path: Path) -> tuple[Path, Path, Path]:
         mapping_cfg=mapping_cfg,
         audit_report_path=audit_dir / "data_audit_report.json",
         chunk_size=30,
+        min_available_ram_mb=1.0,
     )
     for target_col in ("label_9", "label_15"):
         run_stratified_split(
@@ -80,6 +87,7 @@ def _build_synthetic_m2_workspace(tmp_path: Path) -> tuple[Path, Path, Path]:
             target_column=target_col,
             random_state=42,
             chunk_size=30,
+            min_available_ram_mb=1.0,
         )
     return processed_dir, splits_dir, audit_dir
 

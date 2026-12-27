@@ -55,7 +55,13 @@ def _build_synthetic_cleaned_dataset(tmp_path: Path) -> tuple[Path, Path, int]:
     (raw_dir / "day2.csv").write_text("\n".join(day2_rows) + "\n", encoding="utf-8")
 
     mapping_cfg = load_label_mapping_config()
-    run_dataset_audit(raw_dir=raw_dir, mapping_cfg=mapping_cfg, output_dir=audit_reports, chunk_size=15)
+    run_dataset_audit(
+        raw_dir=raw_dir,
+        mapping_cfg=mapping_cfg,
+        output_dir=audit_reports,
+        chunk_size=15,
+        min_available_ram_mb=1.0,
+    )
     run_dataset_cleaning(
         raw_dir=raw_dir,
         processed_dir=processed_dir,
@@ -63,6 +69,7 @@ def _build_synthetic_cleaned_dataset(tmp_path: Path) -> tuple[Path, Path, int]:
         mapping_cfg=mapping_cfg,
         audit_report_path=audit_reports / "data_audit_report.json",
         chunk_size=15,
+        min_available_ram_mb=1.0,
     )
     return processed_dir, audit_reports, 100
 
@@ -89,6 +96,7 @@ def test_split_reproducibility_stratification_and_disjoint_lineage(tmp_path: Pat
             random_state=42,
             chunk_size=17,
             reports_tables_dir=reports_a,
+            min_available_ram_mb=1.0,
         )
         m2 = run_stratified_split(
             processed_dir=processed_dir,
@@ -99,6 +107,7 @@ def test_split_reproducibility_stratification_and_disjoint_lineage(tmp_path: Pat
             random_state=42,
             chunk_size=17,
             reports_tables_dir=reports_b,
+            min_available_ram_mb=1.0,
         )
 
         # Exact 80:20 split totals and zero overlap
@@ -131,6 +140,7 @@ def test_split_reproducibility_stratification_and_disjoint_lineage(tmp_path: Pat
         target_column="label_15",
         random_state=99,
         chunk_size=17,
+        min_available_ram_mb=1.0,
     )
     m_seed_42 = validate_completed_split_output(splits_dir_a / "label_15")
     assert m_seed_99["outputs"]["train_indices"]["sha256"] != m_seed_42["outputs"]["train_indices"]["sha256"]
@@ -148,6 +158,7 @@ def test_split_manifest_checksum_tamper_detection(tmp_path: Path) -> None:
         mapping_cfg=mapping_cfg,
         target_column="label_15",
         chunk_size=20,
+        min_available_ram_mb=1.0,
     )
     task_dir = splits_dir / "label_15"
     validate_completed_split_output(task_dir, processed_dir=processed_dir)
@@ -178,6 +189,7 @@ def test_split_failure_recovery_preserves_previous_valid_run(
         target_column="label_9",
         random_state=42,
         chunk_size=25,
+        min_available_ram_mb=1.0,
     )
     task_dir = splits_dir / "label_9"
 
@@ -194,6 +206,7 @@ def test_split_failure_recovery_preserves_previous_valid_run(
             target_column="label_9",
             random_state=77,
             chunk_size=25,
+            min_available_ram_mb=1.0,
         )
 
     # Prior run must remain valid, intact, and clean of orphan staging directories
@@ -223,6 +236,8 @@ def test_split_cli_commands_end_to_end(tmp_path: Path) -> None:
             "both",
             "--chunk-size",
             "20",
+            "--min-available-ram-mb",
+            "1.0",
         ]
     )
     assert rc == 0
@@ -257,6 +272,8 @@ def test_split_cli_commands_end_to_end(tmp_path: Path) -> None:
                 "--fit-train-split",
                 "--chunk-size",
                 "20",
+                "--min-available-ram-mb",
+                "1.0",
             ]
         )
         == 0

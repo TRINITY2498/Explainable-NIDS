@@ -1,38 +1,97 @@
-import { useState } from "react";
-import { EmptyStatePanel } from "../components/EmptyStatePanel";
+import { useCallback, useEffect, useState } from "react";
+import { researchApi } from "../api/client";
+import { ApiStatePanel } from "../components/ApiStatePanel";
 import { SectionCard } from "../components/SectionCard";
 import { StatusBadge } from "../components/StatusBadge";
-import type { DashboardDataContract, ResearchReportArtifact } from "../types/research";
+import type {
+  ApiReportCategory,
+  ApiReportContentResponse,
+  ApiReportDetailResponse,
+  ApiReportFormat,
+  ApiReportsListResponse,
+} from "../types/api";
 
-interface ResearchReportsPageProps {
-  data: DashboardDataContract;
-}
-
-type CategoryFilter = "all" | ResearchReportArtifact["category"];
-
-const CATEGORY_TABS: Array<{ id: CategoryFilter; label: string }> = [
+const CATEGORY_TABS: Array<{ id: ApiReportCategory; label: string }> = [
   { id: "all", label: "All Artifacts" },
   { id: "audit", label: "Dataset Audit Reports" },
   { id: "cleaning", label: "Cleaning Manifests" },
-  { id: "experiment", label: "Experiment Reports" },
-  { id: "figure", label: "Research Figures" },
+  { id: "split", label: "Split & Demo Docs" },
+  { id: "experiment", label: "Model & XAI Reports" },
 ];
 
-export function ResearchReportsPage({ data }: ResearchReportsPageProps) {
-  const [filter, setFilter] = useState<CategoryFilter>("all");
+export function ResearchReportsPage() {
+  const [filter, setFilter] = useState<ApiReportCategory>("all");
+  const [listData, setListData] = useState<ApiReportsListResponse | null>(null);
+  const [listLoading, setListLoading] = useState(true);
+  const [listError, setListError] = useState<string | null>(null);
 
-  const visibleArtifacts =
-    filter === "all"
-      ? data.artifacts
-      : data.artifacts.filter((item) => item.category === filter);
+  const [selectedId, setSelectedId] = useState<string>("audit-report");
+  const [previewFormat, setPreviewFormat] = useState<ApiReportFormat>("md");
+  const [detailData, setDetailData] = useState<ApiReportDetailResponse | null>(null);
+  const [contentData, setContentData] = useState<ApiReportContentResponse | null>(null);
+  const [previewLoading, setPreviewLoading] = useState(true);
+  const [previewError, setPreviewError] = useState<string | null>(null);
+
+  const [retryNonce, setRetryNonce] = useState(0);
+  const retry = useCallback(() => setRetryNonce((n) => n + 1), []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setListLoading(true);
+    setListError(null);
+    researchApi
+      .getReports(filter, controller.signal)
+      .then((res) => setListData(res))
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setListError(err instanceof Error ? err.message : "Failed to load reports list.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setListLoading(false);
+      });
+    return () => controller.abort();
+  }, [filter, retryNonce]);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    setPreviewLoading(true);
+    setPreviewError(null);
+    Promise.all([
+      researchApi.getReportDetail(selectedId, controller.signal),
+      researchApi.getReportContent(selectedId, previewFormat, controller.signal),
+    ])
+      .then(([det, cont]) => {
+        setDetailData(det);
+        setContentData(cont);
+      })
+      .catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "AbortError") return;
+        setPreviewError(err instanceof Error ? err.message : "Failed to load report preview.");
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setPreviewLoading(false);
+      });
+    return () => controller.abort();
+  }, [selectedId, previewFormat, retryNonce]);
+
+  if (listLoading || listError || !listData) {
+    return (
+      <ApiStatePanel
+        loading={listLoading}
+        error={listError}
+        onRetry={retry}
+        title="Research Reports"
+      />
+    );
+  }
 
   return (
     <>
       <SectionCard
-        title="Research Artifacts & Reproducible Outputs"
-        subtitle="Tracked schemas, manifests, evaluation tables, and figures across Milestones 1–4."
-        badgeTone="disconnected"
-        badgeLabel="Backend not connected"
+        title="Allowlisted Research Artifacts & Live Report Previews"
+        subtitle="Strict server-side allowlist under reports/tables/ and docs/ (no arbitrary file reads)"
+        badgeTone="completed"
+        badgeLabel={`${listData.total_count} Report(s)`}
         action={
           <div className="filter-tabs" role="tablist" aria-label="Report Categories">
             {CATEGORY_TABS.map((tab) => (
@@ -55,14 +114,15 @@ export function ResearchReportsPage({ data }: ResearchReportsPageProps) {
             <thead>
               <tr>
                 <th>Artifact</th>
-                <th>Expected Workspace Path</th>
-                <th>Format</th>
+                <th>Repository Path</th>
+                <th>Formats</th>
                 <th>Milestone</th>
                 <th>Status</th>
+                <th>Preview</th>
               </tr>
             </thead>
             <tbody>
-              {visibleArtifacts.map((artifact) => (
+              {listData.artifacts.map((artifact) => (
                 <tr key={artifact.id}>
                   <td>
                     <div style={{ fontWeight: 600 }}>{artifact.title}</div>
@@ -71,14 +131,30 @@ export function ResearchReportsPage({ data }: ResearchReportsPageProps) {
                     </div>
                   </td>
                   <td className="mono" style={{ fontSize: "11.5px" }}>
-                    {artifact.expectedPath}
+                    {artifact.repository_path}
                   </td>
-                  <td className="mono">{artifact.format}</td>
+                  <td className="mono">
+                    {artifact.available_formats.map((f) => f.toUpperCase()).join(" / ")}
+                  </td>
                   <td>
                     <span className="stage-code">{artifact.milestone}</span>
                   </td>
                   <td>
-                    <StatusBadge tone={artifact.status} label={artifact.statusLabel} />
+                    <StatusBadge tone={artifact.status} label={artifact.status_label} />
+                  </td>
+                  <td>
+                    <button
+                      type="button"
+                      className={`filter-tab ${selectedId === artifact.id ? "active" : ""}`}
+                      onClick={() => {
+                        setSelectedId(artifact.id);
+                        if (!artifact.available_formats.includes(previewFormat)) {
+                          setPreviewFormat(artifact.available_formats[0]);
+                        }
+                      }}
+                    >
+                      Inspect
+                    </button>
                   </td>
                 </tr>
               ))}
@@ -87,33 +163,69 @@ export function ResearchReportsPage({ data }: ResearchReportsPageProps) {
         </div>
       </SectionCard>
 
-      <div className="grid-2">
+      <div className="grid-asymmetric">
         <SectionCard
-          title="JSON / Markdown Report Previewer"
-          subtitle="Read-only viewer reserved for verified backend/file JSON manifests."
-          badgeTone="disconnected"
-          badgeLabel="Static Prototype"
+          title={detailData ? `Safe Report Content — ${detailData.title}` : "Report Preview"}
+          subtitle={contentData ? `${contentData.repository_path} (${contentData.size_bytes.toLocaleString()} bytes)` : ""}
+          badgeTone={contentData?.truncated ? "pending" : "completed"}
+          badgeLabel={contentData?.truncated ? "Bounded Preview" : "Full File"}
+          action={
+            detailData ? (
+              <div className="filter-tabs" role="group" aria-label="Report Format">
+                {detailData.available_formats.map((fmt) => (
+                  <button
+                    key={fmt}
+                    type="button"
+                    className={`filter-tab ${previewFormat === fmt ? "active" : ""}`}
+                    onClick={() => setPreviewFormat(fmt)}
+                  >
+                    {fmt.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+            ) : undefined
+          }
         >
-          <EmptyStatePanel
-            title="Report preview unavailable in standalone prototype"
-            description="No backend endpoint or filesystem bridge is attached yet. Once connected, audit reports and cleaning manifests can be inspected directly here."
-            contractHint="GET /api/reports/audit | /api/reports/cleaning"
-            variant="panel"
-          />
+          {previewLoading || previewError || !contentData ? (
+            <ApiStatePanel
+              loading={previewLoading}
+              error={previewError}
+              onRetry={retry}
+              title="Report Preview"
+            />
+          ) : (
+            <pre className="report-preview">{contentData.content}</pre>
+          )}
         </SectionCard>
 
         <SectionCard
-          title="Research Figures Gallery"
-          subtitle="Thesis-ready confusion matrices, TreeSHAP beeswarm plots, and Jaccard@k charts."
-          badgeTone="pending"
-          badgeLabel="No figures generated"
+          title="Artifact Integrity & Checksums"
+          subtitle="SHA-256 checksums verified by FastAPI repository layer."
+          badgeTone={detailData?.exists_on_disk ? "completed" : "disconnected"}
+          badgeLabel={detailData?.exists_on_disk ? "Verified on Disk" : "Missing"}
         >
-          <EmptyStatePanel
-            title="No research figures available"
-            description="Figures will appear once Milestones 3 and 4 export plots to reports/figures/."
-            contractHint="reports/figures/*.png | *.svg"
-            variant="chart"
-          />
+          {detailData ? (
+            <div className="stage-list">
+              <div className="kv-item">
+                <div className="kv-key">Artifact ID &amp; Category</div>
+                <div className="kv-val mono">
+                  {detailData.id} ({detailData.category})
+                </div>
+              </div>
+              {Object.entries(detailData.sha256_checksums).map(([fmt, sha]) => (
+                <div key={fmt} className="kv-item">
+                  <div className="kv-key">
+                    {fmt.toUpperCase()} SHA-256 ({detailData.file_sizes_bytes[fmt]?.toLocaleString()} bytes)
+                  </div>
+                  <div className="kv-val mono" style={{ fontSize: "11px", wordBreak: "break-all" }}>
+                    {sha}
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ApiStatePanel loading={previewLoading} error={previewError} title="Checksums" />
+          )}
         </SectionCard>
       </div>
     </>

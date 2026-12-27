@@ -9,7 +9,8 @@ import {
   ShieldCheck,
   Terminal,
 } from "lucide-react";
-import type { LabelFormulation, PageId } from "../types/research";
+import type { ApiHealthResponse } from "../types/api";
+import type { LabelFormulation, PageId, StatusTone } from "../types/research";
 import { StatusBadge } from "./StatusBadge";
 
 interface NavItemConfig {
@@ -31,9 +32,9 @@ const PAGE_TITLES: Record<PageId, string> = {
   overview: "Research Overview & Pipeline Status",
   dataset: "CICIDS2017 Dataset & Quality Explorer",
   models: "Model Benchmarking (RF · XGBoost · MLP)",
-  xai: "Explainable AI Explorer (TreeSHAP & LIME)",
+  xai: "Explainable AI Explorer (TreeSHAP, PermutationSHAP & LIME)",
   quality: "Explanation Quality, Additivity & Agreement",
-  reports: "Research Manifests, Tables & Figures",
+  reports: "Verified Research Reports & Manifests",
 };
 
 interface AppShellProps {
@@ -41,6 +42,9 @@ interface AppShellProps {
   onNavigate: (page: PageId) => void;
   formulation: LabelFormulation;
   onChangeFormulation: (value: LabelFormulation) => void;
+  health: ApiHealthResponse | null;
+  healthError: string | null;
+  onRetryHealth: () => void;
   children: ReactNode;
 }
 
@@ -49,8 +53,21 @@ export function AppShell({
   onNavigate,
   formulation,
   onChangeFormulation,
+  health,
+  healthError,
+  onRetryHealth,
   children,
 }: AppShellProps) {
+  let apiTone: StatusTone = "pending";
+  let apiLabel = "Connecting Backend…";
+  if (healthError) {
+    apiTone = "disconnected";
+    apiLabel = "Backend Unreachable";
+  } else if (health) {
+    apiTone = health.status === "ok" ? "completed" : "pending";
+    apiLabel = health.status === "ok" ? "API Connected (Offline)" : "Backend Degraded";
+  }
+
   return (
     <div className="app-shell">
       <aside className="sidebar" aria-label="Research Navigation">
@@ -88,12 +105,12 @@ export function AppShell({
         </div>
 
         <div className="sidebar-footer">
-          <StatusBadge tone="disconnected" label="Backend: Not Connected" />
+          <StatusBadge tone={apiTone} label={apiLabel} />
           <div className="boundary-card">
-            <p className="boundary-title">Standalone Research Scope</p>
+            <p className="boundary-title">Local Research Backend</p>
             <p className="boundary-text">
-              Dedicated to CICIDS2017 NIDS, TreeSHAP, LIME, stability &amp; Jaccard
-              agreement. Independent from SentinelSOC.
+              Offline FastAPI API (127.0.0.1:8000) reading verified M1–M4 artifacts. Not a
+              live traffic NIDS or SOC. Independent from SentinelSOC.
             </p>
           </div>
         </div>
@@ -130,7 +147,7 @@ export function AppShell({
               </button>
             </div>
             <span className="context-pill mono">CICIDS2017 · 80:20</span>
-            <StatusBadge tone="info" label="Visual Prototype" />
+            <StatusBadge tone={apiTone} label={apiLabel} />
           </div>
         </header>
 
@@ -139,15 +156,37 @@ export function AppShell({
             <div className="prototype-banner-left">
               <Info size={16} style={{ color: "var(--accent-primary)", flexShrink: 0 }} />
               <span>
-                <strong>Visual Prototype Only:</strong> UI is not yet connected to a
-                backend API or local manifest reader. No simulated detections, accuracy
-                scores, or fabricated XAI values are shown.
+                <strong>Local Explainable-NIDS Research Backend:</strong>{" "}
+                {health ? (
+                  <>
+                    Offline API verified ({health.artifacts.cleaning_run_id ?? "unknown clean"},
+                    {" "}{health.artifacts.models_valid_count}/6 M3 models,{" "}
+                    {health.artifacts.xai_valid_count}/6 M4 XAI runs). Snapshot status:{" "}
+                    <span className="mono">{health.snapshot.status}</span>.
+                  </>
+                ) : healthError ? (
+                  <>{healthError}</>
+                ) : (
+                  <>Checking local backend health at /api/health…</>
+                )}
               </span>
             </div>
-            <span className="mono" style={{ fontSize: "11px", color: "var(--text-muted)" }}>
-              Read-Only Schema Layout
-            </span>
+            {healthError ? (
+              <button type="button" className="filter-tab active" onClick={onRetryHealth}>
+                Reconnect
+              </button>
+            ) : (
+              <span className="mono" style={{ fontSize: "11px", color: "var(--text-muted)" }}>
+                Offline Read-Only API
+              </span>
+            )}
           </div>
+          {health && health.snapshot.status !== "current" ? (
+            <div className="note-callout" role="alert">
+              <strong>Snapshot Warning ({health.snapshot.status}):</strong>{" "}
+              {health.snapshot.message}
+            </div>
+          ) : null}
           {children}
         </main>
       </div>
